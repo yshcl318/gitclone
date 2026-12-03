@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的家乡 · 瑞昌 | 长江入赣第一站</title>
+<meta name="description" content="我的家乡——江西省瑞昌市，长江入赣第一站，中国青铜冶炼文化发祥地，中国剪纸之乡。">
+<style>
+/* ===================== 设计变量 ===================== */
+:root{
+  --ink:#16232b;
+  --ink-soft:#53656f;
+  --jade:#0e6b63;
+  --jade-deep:#0a4741;
+  --gold:#c8963c;
+  --cinnabar:#b63a2b;
+  --paper:#f6f3ec;
+  --paper-2:#eee9df;
+  --card:#ffffff;
+  --line:rgba(22,35,43,.12);
+  --shadow:0 20px 44px -26px rgba(9,45,45,.5);
+  --radius:16px;
+  --maxw:1160px;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,Georgia,serif;
+  --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:72px;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.35;margin:0;font-weight:700;}
+p{margin:0;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+
+.wrap{width:min(var(--maxw),calc(100% - 44px));margin-inline:auto;}
+.section{padding:96px 0;position:relative;}
+.section--tint{background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 100%);}
+
+/* ===================== 通用标题 ===================== */
+.head{margin-bottom:52px;}
+.head .kicker{
+  font-size:13px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:14px;
+}
+.head h2{
+  font-size:clamp(26px,3.6vw,40px);
+  letter-spacing:.06em;position:relative;padding-bottom:22px;
+}
+.head h2::after{
+  content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;
+  background:linear-gradient(90deg,var(--cinnabar),var(--gold));
+  border-radius:2px;
+}
+.head .sub{margin-top:20px;color:var(--ink-soft);max-width:64ch;font-size:15.5px;}
+.head--center{text-align:center;}
+.head--center h2::after{left:50%;transform:translateX(-50%);}
+.head--center .sub{margin-inline:auto;}
+
+/* ===================== 导航 ===================== */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s;
+  background:transparent;
+}
+.nav.scrolled{
+  background:rgba(246,243,236,.86);
+  backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line);
+}
+.nav__inner{
+  width:min(var(--maxw),calc(100% - 44px));margin-inline:auto;
+  height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:baseline;gap:10px;color:#fff;transition:color .35s;}
+.nav.scrolled .brand{color:var(--ink);}
+.brand strong{font-family:var(--serif);font-size:20px;letter-spacing:.14em;}
+.brand span{font-size:11px;letter-spacing:.28em;opacity:.75;}
+.menu{display:flex;gap:6px;}
+.menu a{
+  display:block;padding:9px 15px;border-radius:999px;font-size:14.5px;
+  color:rgba(255,255,255,.88);transition:all .25s;
+}
+.nav.scrolled .menu a{color:var(--ink-soft);}
+.menu a:hover{background:rgba(255,255,255,.16);color:#fff;}
+.nav.scrolled .menu a:hover{background:rgba(14,107,99,.1);color:var(--jade);}
+.menu a.active{
+  background:rgba(255,255,255,.2);color:#fff;font-weight:700;
+}
+.nav.scrolled .menu a.active{background:rgba(14,107,99,.12);color:var(--jade);}
+.burger{
+  display:none;width:44px;height:44px;border:0;background:transparent;
+  cursor:pointer;padding:0;position:relative;
+}
+.burger i{
+  position:absolute;left:11px;width:22px;height:2px;background:#fff;
+  border-radius:2px;transition:.3s;
+}
+.nav.scrolled .burger i{background:var(--ink);}
+.burger i:nth-child(1){top:15px;}
+.burger i:nth-child(2){top:21px;}
+.burger i:nth-child(3){top:27px;}
+.burger.open i:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger.open i:nth-child(2){opacity:0;}
+.burger.open i:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* ===================== 首屏 ===================== */
+.hero{
+  position:relative;min-height:100svh;display:grid;place-items:center;
+  overflow:hidden;color:#fff;text-align:center;
+  background:
+    radial-gradient(120% 90% at 78% 8%,#f0b45c 0%,rgba(240,180,92,0) 42%),
+    linear-gradient(175deg,#0d3b44 0%,#0e6b63 45%,#14857a 72%,#7fb8a8 100%);
+}
+.hero__sky{position:absolute;inset:0;}
+.hero__sun{
+  position:absolute;top:16%;right:16%;width:112px;height:112px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ffe7b0,#e8804f 62%,#c1412c 100%);
+  box-shadow:0 0 90px 26px rgba(232,128,79,.42);
+  animation:sunrise 2.2s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes sunrise{from{transform:translateY(46px);opacity:0;}to{transform:none;opacity:1;}}
+.hero__svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block;}
+.hero__content{position:relative;z-index:3;padding:96px 22px 140px;max-width:840px;}
+.hero__content .tag{
+  display:inline-block;font-size:12.5px;letter-spacing:.4em;
+  border:1px solid rgba(255,255,255,.42);border-radius:999px;
+  padding:7px 20px 7px 24px;margin-bottom:26px;
+  animation:rise .9s .1s both;
+}
+.hero__content h1{
+  font-size:clamp(38px,7.4vw,74px);letter-spacing:.14em;
+  text-shadow:0 8px 40px rgba(4,32,34,.5);
+  animation:rise .9s .28s both;
+}
+.hero__content .lead{
+  margin-top:24px;font-size:clamp(14.5px,1.6vw,17px);
+  letter-spacing:.1em;color:rgba(255,255,255,.9);
+  animation:rise .9s .46s both;
+}
+.hero__content .lead b{color:#ffdc9c;font-weight:600;}
+.hero__meta{
+  margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  animation:rise .9s .64s both;
+}
+.hero__meta span{
+  font-size:13px;letter-spacing:.1em;padding:8px 16px;border-radius:999px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+}
+@keyframes rise{from{transform:translateY(24px);opacity:0;}to{transform:none;opacity:1;}}
+.scroll-hint{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:4;
+  font-size:11.5px;letter-spacing:.3em;color:rgba(255,255,255,.72);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-hint::after{
+  content:"";width:1px;height:44px;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),transparent);
+  animation:drop 1.9s ease-in-out infinite;
+}
+@keyframes drop{0%,100%{opacity:.3;transform:scaleY(.5);}50%{opacity:1;transform:scaleY(1);}}
+
+/* ===================== 数据条 ===================== */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;
+  margin-top:-72px;position:relative;z-index:5;
+  box-shadow:var(--shadow);background-color:var(--line);
+}
+.stat{background:var(--card);padding:34px 24px;text-align:center;}
+.stat .num{
+  font-family:var(--serif);font-size:clamp(28px,3.4vw,40px);
+  color:var(--jade);font-weight:700;letter-spacing:.02em;line-height:1.2;
+}
+.stat .num em{font-style:normal;font-size:.5em;margin-left:4px;color:var(--gold);}
+.stat .label{margin-top:8px;font-size:13.5px;color:var(--ink-soft);letter-spacing:.12em;}
+
+/* ===================== 概况 ===================== */
+.overview{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start;}
+.overview__text p+p{margin-top:18px;}
+.overview__text p{color:var(--ink-soft);font-size:15.5px;}
+.overview__text strong{color:var(--ink);}
+.quote{
+  margin-top:30px;padding:22px 26px;border-left:3px solid var(--cinnabar);
+  background:linear-gradient(90deg,rgba(182,58,43,.07),transparent);
+  font-family:var(--serif);font-size:16px;letter-spacing:.06em;
+}
+.quote small{display:block;margin-top:8px;font-family:var(--sans);
+  font-size:12.5px;color:var(--ink-soft);letter-spacing:.08em;}
+
+.card-list{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);}
+.card-list li{
+  display:grid;grid-template-columns:96px 1fr;gap:14px;
+  padding:17px 22px;border-bottom:1px solid var(--line);font-size:14.5px;
+}
+.card-list li:last-child{border-bottom:0;}
+.card-list .k{color:var(--gold);font-weight:700;letter-spacing:.1em;}
+.card-list .v{color:var(--ink-soft);}
+
+/* ===================== 历史时间轴 ===================== */
+.timeline{position:relative;margin-top:8px;}
+.timeline::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;
+  transform:translateX(-50%);
+  background:linear-gradient(180deg,transparent,var(--line) 6%,var(--line) 94%,transparent);
+}
+.tl-item{position:relative;width:50%;padding:0 48px 44px 0;}
+.tl-item:nth-child(even){margin-left:50%;padding:0 0 44px 48px;}
+.tl-item::before{
+  content:"";position:absolute;top:22px;width:13px;height:13px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--jade);
+  box-shadow:0 0 0 4px var(--paper);
+}
+.tl-item:nth-child(odd)::before{right:-8px;}
+.tl-item:nth-child(even)::before{left:-8px;border-color:var(--cinnabar);}
+.tl-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 24px;box-shadow:var(--shadow);
+  transition:transform .3s ease,border-color .3s;
+}
+.tl-card:hover{transform:translateY(-4px);border-color:rgba(14,107,99,.35);}
+.tl-card .era{
+  display:inline-block;font-size:12px;letter-spacing:.14em;font-weight:700;
+  color:var(--cinnabar);background:rgba(182,58,43,.08);
+  padding:3px 12px;border-radius:999px;
+}
+.tl-card h4{margin:12px 0 8px;font-size:17.5px;}
+.tl-card p{font-size:14px;color:var(--ink-soft);}
+
+/* ===================== 卡片网格 ===================== */
+.grid{display:grid;gap:26px;}
+.grid--3{grid-template-columns:repeat(3,1fr);}
+.grid--4{grid-template-columns:repeat(4,1fr);}
+
+.tile{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s;
+}
+.tile:hover{transform:translateY(-6px);box-shadow:0 30px 54px -28px rgba(9,45,45,.6);}
+.tile__art{
+  position:relative;height:158px;display:grid;place-items:center;overflow:hidden;
+}
+.tile__art::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.34),transparent 55%);
+}
+.tile__art .glyph{
+  font-family:var(--serif);font-size:76px;color:rgba(255,255,255,.94);
+  letter-spacing:.04em;text-shadow:0 6px 24px rgba(0,0,0,.28);
+  transform:translateY(2px);
+}
+.art-a{background:linear-gradient(140deg,#0e6b63,#14857a 55%,#4f9e8f);}
+.art-b{background:linear-gradient(140deg,#7a4a2c,#a9603a 55%,#c8963c);}
+.art-c{background:linear-gradient(140deg,#25405c,#3d6a8a 55%,#7aa8bd);}
+.art-d{background:linear-gradient(140deg,#0a4741,#1f6b4f 55%,#5c9a5f);}
+.art-e{background:linear-gradient(140deg,#8c2f26,#b63a2b 55%,#d97b4a);}
+.art-f{background:linear-gradient(140deg,#4a3b6b,#6f5a94 55%,#a893c4);}
+.tile__body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column;}
+.tile__body h3{font-size:18px;letter-spacing:.06em;}
+.tile__body .badge{
+  align-self:flex-start;margin:10px 0 12px;font-size:11.5px;letter-spacing:.12em;
+  color:var(--jade);background:rgba(14,107,99,.09);padding:3px 11px;border-radius:999px;
+}
+.tile__body p{font-size:14px;color:var(--ink-soft);}
+
+/* ===================== 美食 ===================== */
+.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:22px;}
+.food{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;
+  position:relative;overflow:hidden;transition:.3s;
+}
+.food:hover{border-color:rgba(200,150,60,.5);transform:translateY(-4px);}
+.food::before{
+  content:attr(data-glyph);position:absolute;right:12px;bottom:-14px;
+  font-family:var(--serif);font-size:70px;color:rgba(14,107,99,.07);line-height:1;
+}
+.food h4{font-size:16.5px;position:relative;}
+.food p{position:relative;margin-top:8px;font-size:13.6px;color:var(--ink-soft);}
+.food .tagline{
+  display:inline-block;margin-top:12px;font-size:11.5px;letter-spacing:.1em;
+  color:var(--cinnabar);border:1px dashed rgba(182,58,43,.4);
+  padding:2px 10px;border-radius:6px;
+}
+
+/* ===================== 经济 ===================== */
+.econ{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.bar{margin-bottom:22px;}
+.bar__top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:9px;}
+.bar__top b{font-weight:600;}
+.bar__top span{color:var(--jade);font-family:var(--serif);font-weight:700;}
+.bar__track{height:9px;border-radius:999px;background:var(--line);overflow:hidden;}
+.bar__fill{
+  height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--jade),var(--gold));
+  transition:width 1.3s cubic-bezier(.2,.8,.25,1);
+}
+.econ__panel{
+  background:linear-gradient(160deg,#0d3b44,#0e6b63 60%,#14857a);
+  color:#fff;border-radius:var(--radius);padding:40px 38px;box-shadow:var(--shadow);
+}
+.econ__panel h3{font-size:22px;letter-spacing:.08em;}
+.econ__panel > p{margin-top:14px;font-size:14.5px;color:rgba(255,255,255,.86);}
+.econ__panel ul{margin-top:26px;display:grid;gap:14px;}
+.econ__panel li{
+  display:flex;gap:13px;align-items:flex-start;font-size:14.4px;
+  color:rgba(255,255,255,.92);padding-bottom:14px;
+  border-bottom:1px dashed rgba(255,255,255,.18);
+}
+.econ__panel li:last-child{border-bottom:0;padding-bottom:0;}
+.econ__panel li b{color:#ffdc9c;font-weight:600;}
+.econ__panel li i{
+  font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;
+  background:rgba(255,255,255,.16);display:grid;place-items:center;
+  font-size:12.5px;font-family:var(--serif);
+}
+
+/* ===================== 页脚 ===================== */
+.footer{
+  background:linear-gradient(180deg,#0d3b44,#082a30);color:rgba(255,255,255,.72);
+  padding:64px 0 30px;font-size:14px;
+}
+.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;}
+.footer h4{color:#fff;font-size:17px;letter-spacing:.1em;margin-bottom:14px;}
+.footer p{color:rgba(255,255,255,.62);font-size:13.6px;}
+.footer a{color:rgba(255,255,255,.7);transition:color .25s;}
+.footer a:hover{color:#ffdc9c;}
+.footer li{margin-bottom:9px;font-size:13.6px;}
+.footer__bar{
+  margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12.8px;color:rgba(255,255,255,.5);
+}
+
+/* ===================== 返回顶部 ===================== */
+.to-top{
+  position:fixed;right:26px;bottom:26px;width:46px;height:46px;border:0;
+  border-radius:50%;background:var(--jade);color:#fff;font-size:18px;
+  cursor:pointer;box-shadow:0 12px 28px -10px rgba(10,71,65,.75);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:.35s;z-index:90;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none;}
+.to-top:hover{background:var(--jade-deep);}
+
+/* ===================== 滚动动效 ===================== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1);}
+.reveal.in{opacity:1;transform:none;}
+
+/* ===================== 响应式 ===================== */
+@media (max-width:1000px){
+  .grid--3{grid-template-columns:repeat(2,1fr);}
+  .grid--4{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .overview,.econ{grid-template-columns:1fr;gap:40px;}
+  .footer__grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:760px){
+  .section{padding:68px 0;}
+  .burger{display:block;}
+  .menu{
+    position:fixed;top:72px;left:0;right:0;flex-direction:column;gap:0;
+    background:rgba(246,243,236,.98);backdrop-filter:blur(14px);
+    padding:10px 22px 24px;box-shadow:0 18px 30px -20px rgba(0,0,0,.35);
+    transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s;
+  }
+  .menu.open{transform:none;opacity:1;pointer-events:auto;}
+  .menu a,.nav.scrolled .menu a{color:var(--ink-soft);padding:14px 4px;
+    border-bottom:1px solid var(--line);border-radius:0;}
+  .brand,.brand strong{font-size:17px;}
+  .timeline::before{left:8px;}
+  .tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 32px 34px;}
+  .tl-item:nth-child(odd)::before,.tl-item:nth-child(even)::before{left:2px;right:auto;}
+  .grid--3,.grid--4{grid-template-columns:1fr;}
+  .footer__grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  .reveal{opacity:1;transform:none;}
+}
+
+/* 打印 */
+@media print{
+  .nav,.to-top,.scroll-hint{display:none!important;}
+  .hero{min-height:auto;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== 导航 ===================== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#hero">
+      <strong>瑞昌</strong><span>RUICHANG</span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#overview">城市概况</a>
+      <a href="#history">历史沿革</a>
+      <a href="#scenery">自然风光</a>
+      <a href="#culture">文化非遗</a>
+      <a href="#food">美食特产</a>
+      <a href="#economy">经济发展</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="打开导航菜单" aria-expanded="false">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ===================== 首屏 ===================== -->
+<section class="hero" id="hero">
+  <div class="hero__sky" aria-hidden="true">
+    <div class="hero__sun"></div>
+    <svg class="hero__svg" viewBox="0 0 1440 420" preserveAspectRatio="none">
+      <!-- 远山 -->
+      <path fill="rgba(255,255,255,.12)" d="M0,250 L150,170 L280,240 L420,140 L560,235 L700,165 L860,250 L1010,175 L1160,245 L1300,180 L1440,250 L1440,420 L0,420 Z"/>
+      <!-- 近山 -->
+      <path fill="rgba(6,60,58,.42)" d="M0,318 L180,238 L330,306 L520,214 L690,300 L860,232 L1040,312 L1220,246 L1440,318 L1440,420 L0,420 Z"/>
+      <!-- 长江水面 -->
+      <path fill="rgba(3,44,46,.62)" d="M0,368 C240,344 420,392 660,372 C900,352 1120,392 1440,366 L1440,420 L0,420 Z"/>
+      <!-- 江面波纹 -->
+      <g stroke="rgba(255,255,255,.28)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M120,392 q26,-10 52,0 t52,0"/>
+        <path d="M620,402 q26,-10 52,0 t52,0"/>
+        <path d="M1040,390 q26,-10 52,0 t52,0"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero__content">
+    <span class="tag">MY HOMETOWN</span>
+    <h1>我 的 家 乡 · 瑞 昌</h1>
+    <p class="lead">江西省北部 · 长江中游南岸 · <b>长江入赣第一站</b><br>
+      取“祥瑞昌盛”之意，千年古邑，青铜故里</p>
+    <div class="hero__meta">
+      <span>七省通衢</span>
+      <span>中国剪纸之乡</span>
+      <span>中国青铜冶炼文化发祥地</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">向下滚动</div>
+</section>
+
+<!-- ===================== 数据条 ===================== -->
+<div class="wrap">
+  <div class="stats" id="stats">
+    <div class="stat reveal">
+      <div class="num" data-count="1423" data-dec="0">0<em>km²</em></div>
+      <div class="label">全市总面积</div>
+    </div>
+    <div class="stat reveal">
+      <div class="num" data-count="38.59" data-dec="2">0<em>万人</em></div>
+      <div class="label">常住人口（2024年末）</div>
+    </div>
+    <div class="stat reveal">
+      <div class="num" data-count="19" data-dec="0">0<em>个</em></div>
+      <div class="label">街道 · 镇 · 乡</div>
+    </div>
+    <div class="stat reveal">
+      <div class="num" data-count="7200" data-dec="0">0<em>万吨</em></div>
+      <div class="label">港口货物吞吐量（2025年）</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 城市概况 ===================== -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Overview</div>
+      <h2>城市概况</h2>
+      <p class="sub">一座被长江与青山环抱的城市，位于京九大动脉与长江黄金水道的交汇处。</p>
+    </div>
+
+    <div class="overview">
+      <div class="overview__text reveal">
+        <p>瑞昌市是<strong>江西省辖县级市</strong>，由九江市代管，地处江西省北部、长江中游南岸，东连柴桑区，南邻德安县、武宁县，西与湖北省阳新县接壤，北与湖北省武穴市隔长江相望，自古便有<strong>“七省通衢”</strong>之称。</p>
+        <p>全市地势中高周低，以丘陵低山为主，最高峰青山海拔约 <strong>921 米</strong>；属亚热带湿润季风气候，四季分明、雨热同期。杭瑞高速公路、武九高速铁路穿境而过，长江黄金水道依城而流。</p>
+        <p>瑞昌之名寓意<strong>“祥瑞昌盛”</strong>。这里既是距今约 3300 年的铜岭商周铜矿遗址所在，也是国家级非物质文化遗产瑞昌剪纸、瑞昌竹编的故乡。</p>
+        <div class="quote">
+          “赤乌之瑞，瑞应武昌。”
+          <small>—— 东汉建安年间，吴将程普驻兵柴桑西部，此地因祥瑞得名“赤乌镇”，是为瑞昌之始</small>
+        </div>
+      </div>
+
+      <ul class="card-list reveal">
+        <li><span class="k">城市名称</span><span class="v">瑞昌市（寓意“祥瑞昌盛”）</span></li>
+        <li><span class="k">隶属</span><span class="v">江西省 · 九江市代管</span></li>
+        <li><span class="k">地理位置</span><span class="v">北纬 29°23′～29°51′，东经 115°06′～115°43′</span></li>
+        <li><span class="k">行政区划</span><span class="v">3 个街道、8 个镇、8 个乡</span></li>
+        <li><span class="k">政府驻地</span><span class="v">湓城街道</span></li>
+        <li><span class="k">气候类型</span><span class="v">亚热带湿润季风气候</span></li>
+        <li><span class="k">邮政区码</span><span class="v">332200</span></li>
+        <li><span class="k">电话区号</span><span class="v">0792</span></li>
+        <li><span class="k">车牌代码</span><span class="v">赣 G</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 历史沿革 ===================== -->
+<section class="section section--tint" id="history">
+  <div class="wrap">
+    <div class="head head--center reveal">
+      <div class="kicker">History</div>
+      <h2>历史沿革</h2>
+      <p class="sub">从新石器时代的先民聚落，到今日长江之滨的活力新城，一条纵贯数千年的时间长轴。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <span class="era">新石器时代</span>
+          <h4>先民定居</h4>
+          <p>瑞昌境内已有先民繁衍生息，地属荆州、扬州之域。</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <span class="era">春秋战国</span>
+          <h4>吴越楚地</h4>
+          <p>先后属吴国、越国、楚国，处吴头楚尾的交汇地带。</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <span class="era">秦代</span>
+          <h4>属九江郡</h4>
+          <p>秦统一六国后推行郡县制，瑞昌地属九江郡。</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <span class="era">东汉 · 建安年间</span>
+          <h4>得名“赤乌镇”</h4>
+          <p>吴将程普驻兵柴桑西部，因“赤乌之瑞，瑞应武昌”而得名赤乌镇。</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <span class="era">唐 · 建中四年（783年）</span>
+          <h4>始设赤乌场</h4>
+          <p>正式设立行政建置“赤乌场”，区域管理趋于规范。</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <span class="era">五代南唐 · 升元三年（939年）</span>
+          <h4>升场为县，定名瑞昌</h4>
+          <p>由“场”升格为县，取“祥瑞昌盛”之意定名瑞昌，沿用至今。</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <span class="era">1989年</span>
+          <h4>撤县设市</h4>
+          <p>经国务院批准撤销瑞昌县，设立县级瑞昌市，由九江市代管。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 自然风光 ===================== -->
+<section class="section" id="scenery">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Scenery</div>
+      <h2>自然风光</h2>
+      <p class="sub">山、江、湖、洞、泉俱全，从商周铜脉到温泉溶洞，处处是风景。</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="tile reveal">
+        <div class="tile__art art-a"><span class="glyph">秦</span></div>
+        <div class="tile__body">
+          <h3>秦山景区</h3>
+          <span class="badge">国家 3A 级旅游景区</span>
+          <p>秦山森林公园与庐山并称“姊妹山”，为赣北道教圣地，山势雄秀、云海苍茫。</p>
+        </div>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile__art art-b"><span class="glyph">铜</span></div>
+        <div class="tile__body">
+          <h3>铜岭商周铜矿遗址</h3>
+          <span class="badge">距今约 3300 年</span>
+          <p>中国青铜冶炼文化发祥地之一，采冶历史之早、保存之完整，为世所罕见。</p>
+        </div>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile__art art-c"><span class="glyph">洞</span></div>
+        <div class="tile__body">
+          <h3>峨嵋溶洞群</h3>
+          <span class="badge">喀斯特奇观</span>
+          <p>洞中有洞、层层叠叠，钟乳石千姿百态，是天然的地质课堂。</p>
+        </div>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile__art art-d"><span class="glyph">林</span></div>
+        <div class="tile__body">
+          <h3>青山森林公园</h3>
+          <span class="badge">最高峰海拔约 921 米</span>
+          <p>林海苍翠、溪涧幽深，登顶可远眺长江，是全市的天然绿色屏障。</p>
+        </div>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile__art art-e"><span class="glyph">湖</span></div>
+        <div class="tile__body">
+          <h3>赤湖</h3>
+          <span class="badge">江畔明珠</span>
+          <p>烟波浩渺、水鸟翔集，湖畔田畴连片，四时风光各有不同。</p>
+        </div>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile__art art-f"><span class="glyph">泉</span></div>
+        <div class="tile__body">
+          <h3>武蛟温泉 · 王乔洞</h3>
+          <span class="badge">休闲康养</span>
+          <p>温泉温润宜人，洞景清幽古朴，是冬日里最受欢迎的康养去处。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 文化非遗 ===================== -->
+<section class="section section--tint" id="culture">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Culture</div>
+      <h2>文化非遗</h2>
+      <p class="sub">两项国家级非物质文化遗产，一门剪纸，一门竹编，都是时间的礼物。</p>
+    </div>
+
+    <div class="grid grid--4">
+      <article class="tile reveal">
+        <div class="tile__art art-e"><span class="glyph">剪</span></div>
+        <div class="tile__body">
+          <h3>瑞昌剪纸</h3>
+          <span class="badge">国家级非遗</span>
+          <p>兼具南方阴柔精巧与北方阳刚古朴，瑞昌因此被誉为“中国剪纸之乡”“中国民间艺术之乡”。</p>
+        </div>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile__art art-d"><span class="glyph">竹</span></div>
+        <div class="tile__body">
+          <h3>瑞昌竹编</h3>
+          <span class="badge">国家级非遗 · 3300 余年</span>
+          <p>可追溯至商周时期，以竹为材手工编作，簸箕、米筛、箩筐皆见匠心。</p>
+        </div>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile__art art-a"><span class="glyph">戏</span></div>
+        <div class="tile__body">
+          <h3>瑞昌采茶戏</h3>
+          <span class="badge">地方戏曲</span>
+          <p>由茶山劳动小调发展而来，唱腔清亮、念白亲切，是乡音中最熟悉的旋律。</p>
+        </div>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile__art art-c"><span class="glyph">灯</span></div>
+        <div class="tile__body">
+          <h3>范镇河灯节</h3>
+          <span class="badge">民俗节庆</span>
+          <p>放灯于水，祈福于河，灯影与水光相接，寄托着一方百姓的朴素心愿。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 美食特产 ===================== -->
+<section class="section" id="food">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Food &amp; Specialty</div>
+      <h2>美食特产</h2>
+      <p class="sub">一味山药，一碗鱼面，是走到哪里都忘不掉的家乡味道。</p>
+    </div>
+
+    <div class="food-grid">
+      <div class="food reveal" data-glyph="山">
+        <h4>瑞昌山药</h4>
+        <p>又称薯蓣，味甘性温平，菜药两用。据明代《瑞昌县志》记载，民间相传唐代即为朝廷贡品，素有“江南人参”之称。</p>
+        <span class="tagline">地理标志保护产品</span>
+      </div>
+
+      <div class="food reveal" data-glyph="煲">
+        <h4>山药松针土鸡煲</h4>
+        <p>以瑞昌山药与松针土鸡慢火同炖，汤色清亮、口感绵糯，是宴席上的头道招牌。</p>
+        <span class="tagline">非遗传统美食</span>
+      </div>
+
+      <div class="food reveal" data-glyph="鱼">
+        <h4>瑞昌鱼面</h4>
+        <p>取鲜鱼刮茸和粉制面，尤以黄金乡鱼面传承百年，滑韧鲜香，是冬日暖身佳品。</p>
+        <span class="tagline">百年传承</span>
+      </div>
+
+      <div class="food reveal" data-glyph="饼">
+        <h4>武蛟红糖烧饼</h4>
+        <p>外皮酥脆、内里软糯，红糖焦香扑鼻，趁热咬下最是熨帖。</p>
+        <span class="tagline">街头老味</span>
+      </div>
+
+      <div class="food reveal" data-glyph="汤">
+        <h4>横港心肺汤</h4>
+        <p>汤色乳白、滋味醇厚，是本地人早餐桌上最常见的一碗热汤。</p>
+        <span class="tagline">清晨必点</span>
+      </div>
+
+      <div class="food reveal" data-glyph="面">
+        <h4>瑞昌油面</h4>
+        <p>手工拉制、自然晾晒，细如银丝，煮后柔韧不糊，逢年过节必备。</p>
+        <span class="tagline">手工制作</span>
+      </div>
+
+      <div class="food reveal" data-glyph="竹">
+        <h4>瑞昌小山竹</h4>
+        <p>淡竹林面积居全省之首，瑞昌堪称“淡竹之乡”，竹笋清鲜爽口。</p>
+        <span class="tagline">淡竹之乡</span>
+      </div>
+
+      <div class="food reveal" data-glyph="梨">
+        <h4>横立山翠冠梨</h4>
+        <p>果肉细嫩、汁多味甜，盛夏时节最受欢迎的消暑果品之一。</p>
+        <span class="tagline">夏日清甜</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 经济发展 ===================== -->
+<section class="section section--tint" id="economy">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Economy</div>
+      <h2>经济发展</h2>
+      <p class="sub">依托长江岸线优势，构建“3+N”产业发展体系，打造长江之滨活力新城。</p>
+    </div>
+
+    <div class="econ">
+      <div class="reveal">
+        <div class="bar">
+          <div class="bar__top"><b>瑞昌港货物吞吐量</b><span>7200 万吨</span></div>
+          <div class="bar__track"><div class="bar__fill" data-fill="92"></div></div>
+        </div>
+        <div class="bar">
+          <div class="bar__top"><b>规上工业增加值增长</b><span>18%</span></div>
+          <div class="bar__track"><div class="bar__fill" data-fill="78"></div></div>
+        </div>
+        <div class="bar">
+          <div class="bar__top"><b>全年招引重大项目</b><span>108 个</span></div>
+          <div class="bar__track"><div class="bar__fill" data-fill="86"></div></div>
+        </div>
+        <div class="bar">
+          <div class="bar__top"><b>签约资金</b><span>289.8 亿元</span></div>
+          <div class="bar__track"><div class="bar__fill" data-fill="70"></div></div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-soft);margin-top:6px;">
+          数据来源：瑞昌市 2025 年度经济社会发展公开报道，港口吞吐量总量居九江五大港区之首。
+        </p>
+      </div>
+
+      <div class="econ__panel reveal">
+        <h3>长江之滨活力新城</h3>
+        <p>瑞昌抢抓港区扩大开放通过国家验收的机遇，开通集装箱与国际船舶业务，沿江口岸优势持续释放。</p>
+        <ul>
+          <li><i>01</i><span><b>光电产业</b>　以康佳 KKTV、瑞晟光电、拓普达显示为龙头，LCD 与 LED 显示技术并驾齐驱。</span></li>
+          <li><i>02</i><span><b>绿色船舶</b>　依托新江洲船舶重工，规划建设绿色船舶产业园，发展新能源与特种船舶制造。</span></li>
+          <li><i>03</i><span><b>核技术应用</b>　作为新兴产业重点布局方向之一，与传统优势产业协同升级。</span></li>
+          <li><i>04</i><span><b>纺织与新材料</b>　华瑞缝纫线等企业获评省级“小灯塔”企业，推动传统产业智能化改造。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h4>我的家乡 · 瑞昌</h4>
+        <p>长江入赣第一站。这里有两岸青山、一江碧水，有商周铜脉、千年剪纸，也有一碗热汤面的烟火气。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#overview">城市概况</a></li>
+          <li><a href="#history">历史沿革</a></li>
+          <li><a href="#scenery">自然风光</a></li>
+          <li><a href="#culture">文化非遗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>家乡名片</h4>
+        <ul>
+          <li>中国剪纸之乡</li>
+          <li>中国民间艺术之乡</li>
+          <li>中国青铜冶炼文化发祥地</li>
+          <li>长江中游重要港口城市</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span>本页内容据公开资料整理，仅用于学习与展示。</span>
+      <span>© 2026 我的家乡 · 瑞昌</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="返回顶部">&uarr;</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 导航：滚动状态 + 汉堡菜单 ---------- */
+  var nav = document.getElementById('nav');
+  var menu = document.getElementById('menu');
+  var burger = document.getElementById('burger');
+
+  function onScrollNav() {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }
+  onScrollNav();
+
+  burger.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 移动端点击菜单后自动收起
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      menu.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---------- 滚动显现动效 ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry, i) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      // 同组元素轻微错峰出现
+      setTimeout(function () { el.classList.add('in'); }, i * 70);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(function (el) { io.observe(el); });
+
+  /* ---------- 数字滚动 ---------- */
+  function countUp(el) {
+    var target = parseFloat(el.dataset.count);
+    var dec = parseInt(el.dataset.dec, 10) || 0;
+    var unit = el.querySelector('em');
+    var unitHTML = unit ? unit.outerHTML : '';
+    var duration = 1400;
+    var start = null;
+
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);           // easeOutCubic
+      var val = (target * eased).toFixed(dec);
+      el.innerHTML = val + unitHTML;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var statIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      countUp(entry.target);
+      statIo.unobserve(entry.target);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(function (el) { statIo.observe(el); });
+
+  /* ---------- 进度条 ---------- */
+  var barIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      setTimeout(function () { el.style.width = el.dataset.fill + '%'; }, 180);
+      barIo.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.bar__fill').forEach(function (el) { barIo.observe(el); });
+
+  /* ---------- 滚动进度：高亮当前栏目 ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+
+  function onScrollSpy() {
+    var pos = window.scrollY + window.innerHeight * 0.32;
+    var current = sections[0];
+    sections.forEach(function (s) { if (s.offsetTop <= pos) current = s; });
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+    });
+  }
+
+  /* ---------- 返回顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 统一滚动监听（节流） ---------- */
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      onScrollNav();
+      onScrollSpy();
+      toTop.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  onScrollSpy();
+})();
+</script>
+</body>
+</html>

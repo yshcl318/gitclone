@@ -55,12 +55,13 @@ int fun(int score[],int m, int below[])
     }
     return a;
 }
-main()
+int main()
 {	int i,n,below[9];
 	int score[9];
 	for(i=0;i<9;i++)
-		scanf("%d",&score[i]);
+		scanf_s("%d",&score[i]);
 	n=fun(score,9,below);
 	for(i=0;i<n;i++)
 		printf("%d ",below[i]);
+    return 0;
 }

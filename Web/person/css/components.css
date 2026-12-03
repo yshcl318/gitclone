@@ -1,0 +1,1094 @@
+@charset "utf-8";
+/* ==========================================================================
+   components.css — 按钮、卡片、表格、表单、相册等可复用组件
+   ========================================================================== */
+
+/* ==========================================================================
+   一、按钮
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand);
+  background-image: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow: var(--shadow);
+  transition: transform var(--speed) var(--ease),
+              box-shadow var(--speed) var(--ease),
+              background-color var(--speed) var(--ease);
+}
+
+.btn:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow);
+}
+
+/* 禁用态：同时覆盖 disabled 属性与 aria-disabled */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 玻璃按钮：给深色首屏用 */
+.btn--ghost {
+  background-image: none;
+  background-color: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .7);
+}
+
+.btn--ghost:hover {
+  background-color: #fff;
+  color: var(--brand-deep);
+}
+
+/* 描边按钮：浅色背景上用 */
+.btn--outline {
+  background-image: none;
+  background-color: transparent;
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.btn--outline:hover {
+  background-color: var(--brand-soft);
+  color: var(--brand-deep);
+}
+
+.btn--sm {
+  padding: 7px 16px;
+  font-size: 13.5px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   二、卡片
+   ========================================================================== */
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 卡片的图片区：固定宽高比 + 悬停放大 */
+.card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .55s var(--ease);
+}
+
+.card:hover .card__media img { transform: scale(1.07); }
+
+/* 卡片左上角的编号角标，内容由 counter 生成 */
+.card__ribbon {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(15, 23, 42, .72);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.card__body {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 20px;
+}
+
+.card__body p { color: var(--ink-2); font-size: 14.5px; }
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-start: 4px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* 作品列表：用 CSS counter 自动生成“作品 1、作品 2……” */
+.work { counter-reset: work; }
+.work .card { counter-increment: work; }
+.work .card__ribbon::before { content: "作品 " counter(work); }
+
+/* 纯文字卡片（没有图片区）时给足内边距 */
+.card--pad { padding: 22px; }
+
+/* ==========================================================================
+   三、徽章与标签
+   ========================================================================== */
+.badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.badge--brand { background-color: var(--brand-soft); color: var(--brand-deep); }
+.badge--green { background-color: #d1fae5; color: #065f46; }
+.badge--amber { background-color: #fef3c7; color: #92400e; }
+.badge--rose  { background-color: #ffe4e6; color: #9f1239; }
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-list li {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background-color: var(--card);
+  font-size: 13px;
+  color: var(--ink-2);
+  transition: border-color var(--speed), color var(--speed), transform var(--speed);
+}
+
+.tag-list li:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   四、数据概览
+   ========================================================================== */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  padding: 22px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  text-align: center;
+}
+
+.stat b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--brand);
+}
+
+.stat span {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+/* 图标卡：上方图标、下方文字 */
+.icon-card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 22px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.icon-card img { width: 52px; height: 52px; }
+
+/* ==========================================================================
+   五、技能条：定制 progress 与 meter
+   ========================================================================== */
+.skill-list { display: grid; gap: 18px; }
+
+.skill__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: 6px;
+  font-size: 14px;
+}
+
+.skill__head small {
+  font-family: var(--font-mono);
+  color: var(--ink-3);
+}
+
+/* progress：条形进度 */
+progress.skill-bar {
+  display: block;
+  width: 100%;
+  height: 10px;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background-color: var(--line);
+}
+
+/* WebKit 内核：容器与填充色分开写 */
+progress.skill-bar::-webkit-progress-bar {
+  border-radius: var(--radius-pill);
+  background-color: var(--line);
+}
+
+progress.skill-bar::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background-image: linear-gradient(90deg, var(--brand), var(--brand-2));
+}
+
+/* Firefox */
+progress.skill-bar::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background-image: linear-gradient(90deg, var(--brand), var(--brand-2));
+}
+
+/* meter：同样的位置却会自动变色，由 low / high / optimum 决定 */
+meter.skill-bar {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+
+meter.skill-bar::-webkit-meter-bar {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--line);
+}
+
+meter.skill-bar::-webkit-meter-optimum-value {
+  border-radius: var(--radius-pill);
+  background-image: linear-gradient(90deg, var(--green), #34d399);
+}
+
+meter.skill-bar::-webkit-meter-suboptimum-value {
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+}
+
+meter.skill-bar::-webkit-meter-even-less-good-value {
+  border-radius: var(--radius-pill);
+  background-color: var(--rose);
+}
+
+/* ==========================================================================
+   六、环形进度：conic-gradient 加一个遮罩圆
+   --p 由 HTML 上的行内 style 传入，例如 style="--p: 85"
+   ========================================================================== */
+.ring-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 24px;
+}
+
+.ring-list figure {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.ring-list figcaption {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.ring {
+  --p: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  /* 按百分比画出有色扇形，剩下用底色补齐 */
+  background-image: conic-gradient(var(--brand) calc(var(--p) * 1%), var(--line) 0);
+}
+
+/* 中间的白色遮罩，把实心圆变成圆环 */
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background-color: var(--card);
+}
+
+.ring span {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-deep);
+}
+
+/* ==========================================================================
+   七、描述列表：dt 与 dd 的配对展示
+   ========================================================================== */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+  gap: 14px;
+}
+
+.facts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+}
+
+.facts dt {
+  flex: 0 0 76px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.facts dd { font-weight: 700; }
+
+/* ==========================================================================
+   八、时间轴：有序列表 + counter 自动编号
+   ========================================================================== */
+.timeline {
+  position: relative;
+  counter-reset: step;
+  display: grid;
+  gap: 24px;
+}
+
+.timeline li {
+  position: relative;
+  counter-increment: step;
+  padding-inline-start: 64px;
+}
+
+/* 编号圆点 */
+.timeline li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-image: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+/* 连接线：最后一项不画 */
+.timeline li::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 21px;
+  inset-block: 50px -24px;
+  width: 2px;
+  background-color: var(--line);
+}
+
+.timeline li:last-child::after { content: none; }
+
+.timeline time {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--brand);
+}
+
+.timeline h4 { margin-block: 4px 6px; }
+
+.timeline p {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   九、数据表格
+   ========================================================================== */
+.table-wrap {
+  overflow-x: auto;          /* 窄屏时表格自己横向滚动 */
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.data-table {
+  min-width: 640px;
+  font-size: 14.5px;
+  background-color: var(--card);
+}
+
+.data-table caption {
+  padding: 16px 18px;
+  background-color: var(--paper-2);
+  color: var(--ink-2);
+  font-weight: 700;
+  text-align: start;
+}
+
+.data-table thead th {
+  padding: 13px 16px;
+  background-color: var(--brand);
+  color: #fff;
+  font-size: 14px;
+  text-align: start;
+  white-space: nowrap;
+}
+
+/* 行表头 */
+.data-table tbody th {
+  padding: 12px 16px;
+  background-color: var(--paper-2);
+  text-align: start;
+  vertical-align: top;
+}
+
+.data-table td {
+  padding: 12px 16px;
+  border-block-start: 1px solid var(--line);
+  vertical-align: top;
+}
+
+/* 斑马纹：偶数行换底色 */
+.data-table tbody tr:nth-child(even) td { background-color: var(--paper-2); }
+
+/* 悬停整行高亮 */
+.data-table tbody tr:hover td { background-color: var(--brand-soft); }
+
+.data-table tfoot td {
+  padding: 12px 16px;
+  border-block-start: 2px solid var(--line);
+  background-color: var(--paper-2);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   十、表单
+   ========================================================================== */
+.form { display: grid; gap: 26px; }
+
+.form fieldset {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+}
+
+.form legend {
+  padding-inline: 10px;
+  font-weight: 700;
+  color: var(--brand-deep);
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.form__field {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+
+.form__field > label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* 必填标记：伪元素追加一个星号 */
+.required::after {
+  content: " *";
+  color: var(--rose);
+}
+
+/* 用 :is() 一次性选中所有文本类控件，避免写一长串选择器 */
+.form :is(
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  input[type="month"],
+  input[type="datetime-local"],
+  input[type="password"],
+  input[type="search"],
+  textarea,
+  select
+) {
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--paper);
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+
+/* 聚焦：整个表单行获得焦点时也会亮起（:focus-within） */
+.form :is(input, textarea, select):focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+  outline: none;
+}
+
+.form__field:focus-within > label { color: var(--brand); }
+
+/* 只读与禁用 */
+.form [readonly] { background-color: var(--paper-2); }
+.form :is(input, textarea, select):disabled {
+  background-color: var(--paper-2);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+/* 已填写且格式不合法的输入框：红边框提示 */
+.form :is(input, textarea):not(:placeholder-shown):invalid {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, .1);
+}
+
+/* 文件选择按钮：::file-selector-button 可以直接改原生按钮 */
+.form input[type="file"] {
+  padding: 8px;
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  background-color: var(--paper-2);
+  font-size: 13.5px;
+}
+
+.form input[type="file"]::file-selector-button {
+  margin-inline-end: 14px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-image: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 滑块：去掉默认外观，自己画轨道与滑块 */
+.form input[type="range"] {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border-radius: var(--radius-pill);
+  background-image: linear-gradient(90deg, var(--brand), var(--brand-2));
+}
+
+.form input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--brand);
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: var(--shadow);
+  cursor: grab;
+}
+
+.form input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--brand);
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: grab;
+}
+
+/* 取色器 */
+.form input[type="color"] {
+  width: 100%;
+  height: 44px;
+  padding: 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--paper);
+  cursor: pointer;
+}
+
+/* 多选下拉：给足高度 */
+.form select[multiple] { min-height: 132px; }
+
+/* 计算结果输出 */
+.form output {
+  justify-self: start;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form__field > small { color: var(--ink-3); }
+
+/* 单选 / 多选项：用 :has() 让整行跟着勾选状态变化 */
+.choice-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 8px;
+}
+
+.choice {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-pill);
+  background-color: var(--card);
+  transition: border-color var(--speed), background-color var(--speed), color var(--speed);
+}
+
+.choice label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--brand);
+  background-color: var(--brand-soft);
+  color: var(--brand-deep);
+  font-weight: 700;
+}
+
+.choice:hover { border-color: var(--brand); }
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.form__actions small { color: var(--ink-3); }
+
+/* 站内搜索条：子元素获得焦点时，父容器整条高亮（:has） */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+
+.search-bar:has(input:focus) {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+.search-bar label { font-weight: 700; flex: 0 0 auto; }
+
+.search-bar input[type="search"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--paper);
+}
+
+/* ==========================================================================
+   十一、相册与灯箱
+   ========================================================================== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.gallery figure {
+  border-radius: var(--radius);
+  background-color: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.gallery figure:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .55s var(--ease), filter var(--speed);
+}
+
+.gallery figure:hover img { transform: scale(1.06); }
+
+.gallery figcaption {
+  padding: 12px 15px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.gallery figcaption b {
+  display: block;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+/* 灯箱：靠 URL 里的 #lightbox-N 命中 :target 才显示 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s var(--ease), visibility .3s var(--ease);
+}
+
+.lightbox:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, .84);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox > div {
+  position: relative;
+  max-width: min(880px, 92vw);
+}
+
+.lightbox img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox__caption {
+  margin-block-start: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.lightbox__close {
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-end: -10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox__close:hover {
+  background-color: var(--rose);
+  color: #fff;
+}
+
+/* 通用弹层（留言须知）：与灯箱同一套机制 */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s var(--ease), visibility .3s var(--ease);
+}
+
+.modal:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal__box {
+  position: relative;
+  width: min(560px, 92vw);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: var(--radius);
+  background-color: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================================================
+   十二、手风琴：原生 details / summary
+   ========================================================================== */
+.accordion { display: grid; gap: 12px; }
+
+.accordion details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  overflow: hidden;
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+
+.accordion details[open] {
+  border-color: var(--brand);
+  box-shadow: var(--shadow);
+}
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;       /* 去掉默认三角 */
+}
+
+/* 去掉 WebKit 的默认标记 */
+.accordion summary::-webkit-details-marker { display: none; }
+
+/* 自己画的加号，展开时旋转 45 度变成乘号 */
+.accordion summary::before {
+  content: "+";
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 17px;
+  line-height: 1;
+  transition: transform var(--speed) var(--ease), background-color var(--speed);
+}
+
+.accordion details[open] summary::before {
+  background-color: var(--brand);
+  color: #fff;
+  transform: rotate(135deg);
+}
+
+.accordion summary:hover { background-color: var(--paper-2); }
+
+.accordion__body {
+  display: grid;
+  gap: 12px;
+  padding: 0 20px 18px 58px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   十三、引用、提示与装饰
+   ========================================================================== */
+.quote {
+  position: relative;
+  padding: 30px 34px;
+  background-color: var(--card);
+  /* border-image 让边框也能用渐变色（代价是不能再用圆角） */
+  border-style: solid;
+  border-width: 2px;
+  border-image: linear-gradient(135deg, var(--brand), var(--brand-2), var(--accent)) 1;
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+/* 左上角的大引号 */
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  inset-block-start: -12px;
+  inset-inline-start: 16px;
+  font-family: var(--font-serif);
+  font-size: 70px;
+  line-height: 1;
+  color: var(--brand);
+  opacity: .2;
+}
+
+.quote footer {
+  margin-block-start: 14px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.notice {
+  padding: 16px 20px;
+  border-inline-start: 5px solid var(--brand);
+  border-radius: var(--radius);
+  background-color: var(--brand-soft);
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.notice--info {
+  border-inline-start-color: var(--brand-2);
+  background-color: #ecfeff;
+}
+
+/* 小标题前带一条渐变色块 */
+.deco-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.deco-title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 5px;
+  height: 1em;
+  border-radius: 3px;
+  background-image: linear-gradient(var(--brand), var(--brand-2));
+}
+
+.divider {
+  width: min(400px, 80%);
+  margin: 26px auto;
+  opacity: .75;
+}
+
+/* ==========================================================================
+   十四、图像映射与混合横幅
+   ========================================================================== */
+.area-map { display: grid; gap: 14px; }
+
+.area-map img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.area-map figcaption {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+/* 横幅：图片与文字叠在同一个网格单元里 */
+.blend-banner {
+  position: relative;
+  display: grid;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.blend-banner > img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  object-fit: cover;
+}
+
+.blend-banner__text {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: clamp(24px, 5vw, 52px);
+  color: #fff;
+}
+
+/* ==========================================================================
+   十五、内联 SVG 图表
+   写在 HTML 里的 <svg> 可以用普通 CSS 规则着色，包括 fill 与字体，
+   所以深色模式只要改一组变量，图表就跟着换了
+   ========================================================================== */
+.bar-chart .chart-track { fill: var(--line); }
+.bar-chart .chart-bar { fill: var(--brand); }
+
+.bar-chart .chart-value {
+  fill: var(--brand-deep);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.bar-chart .chart-label {
+  fill: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+

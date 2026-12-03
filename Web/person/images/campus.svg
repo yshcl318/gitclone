@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <circle cx="392" cy="66" r="30" fill="#fde68a"/>
+  <ellipse cx="96" cy="62" rx="42" ry="18" fill="#fff" opacity=".85"/>
+  <ellipse cx="132" cy="56" rx="30" ry="15" fill="#fff" opacity=".85"/>
+  <ellipse cx="330" cy="52" rx="34" ry="14" fill="#fff" opacity=".7"/>
+
+  <rect y="252" width="480" height="108" fill="url(#lawn)"/>
+
+  <!-- 主楼 -->
+  <rect x="120" y="112" width="240" height="140" fill="url(#wall)" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="108,112 480,112 372,74 216,74" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"
+           transform="translate(-108,0) scale(.5) translate(108,0)"/>
+  <polygon points="104,112 376,112 336,74 144,74" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="216" y="196" width="48" height="56" fill="#a16207"/>
+  <rect x="140" y="136" width="34" height="30" fill="#7dd3fc" stroke="#94a3b8"/>
+  <rect x="192" y="136" width="34" height="30" fill="#7dd3fc" stroke="#94a3b8"/>
+  <rect x="252" y="136" width="34" height="30" fill="#7dd3fc" stroke="#94a3b8"/>
+  <rect x="304" y="136" width="34" height="30" fill="#7dd3fc" stroke="#94a3b8"/>
+  <rect x="140" y="180" width="34" height="30" fill="#7dd3fc" stroke="#94a3b8"/>
+  <rect x="304" y="180" width="34" height="30" fill="#7dd3fc" stroke="#94a3b8"/>
+
+  <!-- 旗杆 -->
+  <rect x="96" y="150" width="4" height="102" fill="#94a3b8"/>
+  <polygon points="100,152 140,162 100,172" fill="#ef4444"/>
+
+  <!-- 树 -->
+  <g>
+    <rect x="52" y="228" width="7" height="26" fill="#92400e"/>
+    <circle cx="55" cy="218" r="22" fill="#22c55e"/>
+    <circle cx="42" cy="228" r="16" fill="#16a34a"/>
+    <circle cx="68" cy="228" r="16" fill="#16a34a"/>
+  </g>
+  <g>
+    <rect x="424" y="234" width="7" height="24" fill="#92400e"/>
+    <circle cx="427" cy="224" r="20" fill="#22c55e"/>
+    <circle cx="414" cy="234" r="15" fill="#16a34a"/>
+    <circle cx="440" cy="234" r="15" fill="#16a34a"/>
+  </g>
+  <g>
+    <rect x="392" y="208" width="6" height="20" fill="#92400e"/>
+    <circle cx="395" cy="200" r="16" fill="#4ade80"/>
+  </g>
+
+  <!-- 小径 -->
+  <path d="M240 252 L206 360 L286 360 Z" fill="#e7e5e4"/>
+  <path d="M240 252 L206 360 L286 360 Z" fill="none" stroke="#d6d3d1" stroke-width="2"/>
+
+  <text x="240" y="46" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e40af"
+        opacity=".85">某某大学 · 计算机学院</text>
+</svg>

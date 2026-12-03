@@ -1,0 +1,293 @@
+@charset "utf-8";
+/* ==========================================================================
+   reset.css — 重置、设计变量与基础排版
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   全局盒模型：让 padding 与 border 计入宽度
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   设计变量：颜色、字号、间距、圆角、阴影、动效曲线
+   改这里就能整站换肤，深色模式（dark.css）也是重写这一组变量
+   -------------------------------------------------------------------------- */
+:root {
+  /* 品牌色 */
+  --brand: #4f46e5;
+  --brand-deep: #3730a3;
+  --brand-soft: #eef2ff;
+  --brand-2: #06b6d4;
+  --accent: #f59e0b;
+  --green: #10b981;
+  --rose: #e11d48;
+
+  /* 文字与背景 */
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #94a3b8;
+  --line: #e2e8f0;
+  --paper: #ffffff;
+  --paper-2: #f8fafc;
+  --card: #ffffff;
+
+  /* 字体族 */
+  --font-sans: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-serif: Georgia, "Songti SC", "SimSun", serif;
+  --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+
+  /* 尺寸与间隔 */
+  --maxw: 1120px;
+  --gap: 24px;
+  --radius: 14px;
+  --radius-pill: 999px;
+
+  /* 阴影 */
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 14px rgba(15, 23, 42, .07);
+  --shadow-lg: 0 12px 34px rgba(15, 23, 42, .16);
+
+  /* 动效 */
+  --speed: .28s;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  /* 告诉浏览器本页以浅色为基准渲染表单控件 */
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   文档级基础
+   -------------------------------------------------------------------------- */
+html {
+  /* 锚点跳转时平滑滚动 */
+  scroll-behavior: smooth;
+  /* 移动端横竖屏切换时不让字号被放大 */
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-block-start: 90px; /* 吸顶导航不遮挡锚点目标 */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* 页面底色用纯白，浅灰留给 .section--tint，两者交替形成区块节奏 */
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 标题与段落：去掉浏览器默认外边距，统一由布局控制 */
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre, ul, ol {
+  margin: 0;
+}
+
+/* 标题的字重与行高比正文更紧凑 */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+  font-weight: 700;
+  text-wrap: balance; /* 避免标题最后一行只剩一个字 */
+}
+
+h1 { font-size: clamp(28px, 4.4vw, 44px); }
+h2 { font-size: clamp(22px, 3vw, 30px); }
+h3 { font-size: clamp(18px, 2.2vw, 22px); }
+h4 { font-size: 17px; }
+h5 { font-size: 15px; }
+h6 { font-size: 14px; color: var(--ink-2); }
+
+p { text-wrap: pretty; }
+
+/* 列表：默认去掉项目符号，需要符号时再单独加回来 */
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* 链接：下划线由具体场景决定 */
+a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: color var(--speed) var(--ease);
+}
+
+a:hover { color: var(--brand-deep); }
+
+/* --------------------------------------------------------------------------
+   媒体元素：图片默认块级显示，避免底部那条 3px 的基线缝隙
+   -------------------------------------------------------------------------- */
+img, svg, video, canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  /* 图片尚未载入时也有底色 */
+  background-color: var(--paper-2);
+}
+
+/* --------------------------------------------------------------------------
+   表单元素：默认不继承字体，这里统一拉回来
+   -------------------------------------------------------------------------- */
+input, button, textarea, select, optgroup, option, output {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: 1.5;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+
+textarea {
+  resize: vertical;
+}
+
+/* 让原生复选框、单选框、进度条跟随品牌色 */
+:where(input[type="checkbox"], input[type="radio"], progress, meter) {
+  accent-color: var(--brand);
+}
+
+/* --------------------------------------------------------------------------
+   表格：合并边框
+   -------------------------------------------------------------------------- */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   行内语义标签的视觉约定（语义不变，只调外观）
+   -------------------------------------------------------------------------- */
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: .92em;
+}
+
+code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background-color: var(--brand-soft);
+  color: var(--brand-deep);
+}
+
+kbd {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-block-end-width: 2px;
+  border-radius: 6px;
+  background-color: var(--paper);
+  font-size: .84em;
+}
+
+samp {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background-color: #1e1b4b;
+  color: #a5f3fc;
+  font-size: .86em;
+}
+
+var {
+  font-style: italic;
+  color: var(--brand-deep);
+}
+
+mark {
+  padding: 0 4px;
+  border-radius: 4px;
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+dfn {
+  font-style: normal;
+  font-weight: 700;
+  border-block-end: 2px solid var(--accent);
+}
+
+sup, sub {
+  font-size: .7em;
+  line-height: 0;
+}
+
+hr {
+  border: 0;
+  border-block-start: 1px dashed var(--line);
+}
+
+/* --------------------------------------------------------------------------
+   焦点可见性：只在键盘操作时显示描边，鼠标点击不显示
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--brand-2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   伪元素与状态美化
+   -------------------------------------------------------------------------- */
+::selection {
+  background-color: var(--brand);
+  color: #fff;
+}
+
+/* 有序列表自动编号的样式（配合 CSS counter 使用） */
+::marker {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+/* 滚动条（WebKit 内核） */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background-color: var(--paper-2); }
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--paper-2);
+  border-radius: var(--radius-pill);
+  background-color: #cbd5e1;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--ink-3); }
+
+/* --------------------------------------------------------------------------
+   打印样式：去掉导航与动效，改成白底黑字
+   -------------------------------------------------------------------------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .back-to-top,
+  .scroll-progress { display: none !important; }
+
+  body { background-color: #fff; color: #000; }
+}
+
+/* --------------------------------------------------------------------------
+   无障碍：用户开启“减少动态效果”后，动画与过渡一律关闭
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

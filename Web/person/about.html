@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="同学的个人经历：成长时间轴与教育背景。">
+<title>关于我 · 同学 | 个人经历与教育背景</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" type="text/css" href="css/reset.css">
+<link rel="stylesheet" type="text/css" href="css/layout.css">
+<link rel="stylesheet" type="text/css" href="css/components.css">
+<link rel="stylesheet" type="text/css" href="css/effects.css">
+</head>
+
+<body id="top">
+
+<div class="scroll-progress" role="presentation"></div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" title="返回首页">
+      <img src="images/favicon.svg" alt="站点图标" width="34" height="34">
+      <span>同学<small>Student</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="about.html" aria-current="page">关于我</a></li>
+        <li><a href="contact.html">联系我</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== 面包屑 ===================== -->
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="index.html">首页</a></li>
+        <li>关于我</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- ===================== 个人档案 ===================== -->
+  <section class="section" style="padding-block-start: 6px;">
+    <div class="container">
+      <header class="section__head">
+        <h1>关于我</h1>
+      </header>
+
+      <dl class="facts">
+        <div><dt>姓名</dt><dd>同学（Student）</dd></div>
+        <div><dt>学校</dt><dd>某某大学</dd></div>
+        <div><dt>专业</dt><dd>计算机科学与技术</dd></div>
+        <div><dt>年级</dt><dd>2023 级本科生</dd></div>
+        <div><dt>籍贯</dt><dd>江西 · 九江</dd></div>
+        <div><dt>常用工具</dt><dd>VS Code · Git · Wireshark</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================== 正文 + 侧栏 ===================== -->
+  <section class="section section--tint">
+    <div class="container with-aside">
+
+      <div class="with-aside__main">
+
+        <h2 class="deco-title">我是谁</h2>
+
+        <figure class="float-figure">
+          <img src="images/campus.svg"
+               alt="校园插画：教学楼与林荫道"
+               width="480" height="360" loading="lazy" decoding="async">
+          <figcaption><small>校园一角 · 插画</small></figcaption>
+        </figure>
+
+        <p>
+          <dfn title="把复杂系统拆解为可理解的小块，再逐块验证">拆解式学习</dfn>
+          是我最常用的方法。遇到看不懂的东西，我会先把它切成尽量小的块，
+          每一块单独跑通，再拼回去看整体。
+        </p>
+        <p>
+          大一刚入学时我连 <abbr title="超文本标记语言">HTML</abbr> 是什么都不清楚，
+          第一份作业是把老师给的页面代码<u>逐行注释</u>一遍。就是在那时候发现，
+          原来浏览器看到的每一个方块，背后都是一行行可以读懂的标记。
+        </p>
+        <p>
+          后来接触了计算机网络，第一次用 Wireshark 抓到自己的数据包，那种
+          <mark>终于看见看不见的东西</mark> 的感觉很难形容。从那以后，
+          我的方向就慢慢偏向了网络与安全。
+        </p>
+        <p>
+          现在我在补前端的课。原因很简单：<s>只会命令行不够用</s>——
+          能把自己的想法直接做出来给别人看，这件事本身很有吸引力。
+        </p>
+
+        <div class="float-clear"></div>
+        <hr style="margin-block: 26px;">
+
+        <h3 class="deco-title">成长时间轴</h3>
+
+        <ol class="timeline">
+          <li>
+            <time datetime="2023-09">2023 年 9 月</time>
+            <h4>考入某某大学计算机科学与技术专业</h4>
+            <p>第一次离开家，第一次拥有属于自己的笔记本电脑，也第一次知道什么叫<b>配置开发环境</b>。</p>
+          </li>
+          <li>
+            <time datetime="2024-03">2024 年 3 月</time>
+            <h4>加入学院网络技术兴趣小组</h4>
+            <p>
+              跟着学长做了一次小型局域网的规划与布线，用
+              <abbr title="Cisco Packet Tracer，网络模拟软件">Packet Tracer</abbr>
+              把 VLAN 划分跑通。这是我第一次觉得课本上的知识真的能用。
+            </p>
+          </li>
+          <li>
+            <time datetime="2024-11">2024 年 11 月</time>
+            <h4>完成第一个完整的课程设计</h4>
+            <p>
+              用 Java 写了一个<u>学生成绩管理</u>小程序，配合 SQL Server 存储数据。
+              代码写得很糙，但那是第一次从需求到交付完整走了一遍。
+            </p>
+          </li>
+          <li>
+            <time datetime="2025-12">2025 年 12 月</time>
+            <h4>搭起第一台个人服务器环境</h4>
+            <p>
+              在虚拟机里装 Linux，配置 Apache 与 MySQL，把作业部署上去跑通。
+              踩过目录权限、端口占用、编码不一致的各种坑，也第一次用
+              <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> 唤出终端查到崩溃日志。
+            </p>
+          </li>
+          <li>
+            <time datetime="2026-06">2026 年 6 月</time>
+            <h4>校级程序设计竞赛二等奖</h4>
+            <p>三人组队完成日志分析工具，我负责解析与可视化。学会了怎么写能让队友看懂的代码。</p>
+          </li>
+          <li>
+            <time datetime="2026-09">2026 年 9 月</time>
+            <h4>开始系统学习 Web 前端</h4>
+            <p>从语义化标签和 CSS 布局入手，做出你正在看的这个站点。</p>
+          </li>
+        </ol>
+
+      </div>
+
+      <aside class="with-aside__side" aria-label="侧边栏">
+        <div class="sticky-side" style="display: grid; gap: 20px;">
+
+          <div class="card card--pad">
+            <h4 class="deco-title" style="margin-block-end: 12px;">一句话自述</h4>
+            <p style="font-size: 14.5px; color: var(--ink-2);">
+              一个喜欢刨根问底、动手能力还行、偶尔会为了搞懂一个报错熬到半夜的普通学生。
+            </p>
+          </div>
+
+          <div class="card card--pad">
+            <h4 class="deco-title" style="margin-block-end: 12px;">最近在学</h4>
+            <ul class="tag-list">
+              <li>CSS Grid</li>
+              <li>语义化标签</li>
+              <li>TCP/IP</li>
+              <li>Linux 基础</li>
+              <li>Git</li>
+            </ul>
+          </div>
+
+          <div class="card card--pad">
+            <h4 class="deco-title" style="margin-block-end: 12px;">关键词</h4>
+            <p>
+              <span class="badge badge--brand">前端</span>
+              <span class="badge badge--green">网络</span>
+              <span class="badge badge--amber">动手实践</span>
+              <span class="badge badge--rose">学科竞赛</span>
+            </p>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ===================== 教育背景表格 ===================== -->
+  <section class="section">
+    <div class="container">
+      <header class="section__head">
+        <h2>教育背景</h2>
+      </header>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>同学的学习经历（截至 2026 年 9 月）</caption>
+
+          <colgroup>
+            <col style="width: 17%;">
+            <col span="2">
+            <col style="width: 15%;">
+            <col style="width: 16%;">
+          </colgroup>
+
+          <thead>
+            <tr>
+              <th scope="col">阶段</th>
+              <th scope="col">学校 / 院系</th>
+              <th scope="col">专业方向</th>
+              <th scope="col">起止时间</th>
+              <th scope="col" id="col-grade">综合成绩</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">高中</th>
+              <td>某某市第一中学</td>
+              <td>理科实验班</td>
+              <td><time datetime="2020-09">2020.09</time> — <time datetime="2023-06">2023.06</time></td>
+              <td>年级前 10%</td>
+            </tr>
+            <tr>
+              <th scope="row">本科<br><small>（在读）</small></th>
+              <td>某某大学 · 计算机学院</td>
+              <td>计算机科学与技术</td>
+              <td><time datetime="2023-09">2023.09</time> — <time datetime="2027-06">2027.06</time></td>
+              <td>GPA 3.<span data-value="62">62</span> / 4.0</td>
+            </tr>
+            <tr>
+              <th scope="row" rowspan="2">选修方向</th>
+              <td>网络与信息安全</td>
+              <td>网络安全基础、密码学导论</td>
+              <td colspan="2">计 4 学分 · 已修完</td>
+            </tr>
+            <tr>
+              <td>Web 技术</td>
+              <td>网页设计与制作、数据库原理</td>
+              <td colspan="2">计 6 学分 · 在读</td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <td colspan="4">累计已修学分</td>
+              <td headers="col-grade">128 学分</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <h4>同学 · Student</h4>
+        <p>某某大学 计算机科学与技术<br>2023 级本科生</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="about.html">关于我</a></li>
+          <li><a href="contact.html">联系我</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <address>
+          <a href="mailto:user@example.com">user@example.com</a><br>
+          某某大学 计算机学院 3 号楼 402
+        </address>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <small>© 2026 同学 · 个人主页</small>
+      <small><a href="#top">回到顶部 ↑</a></small>
+    </div>
+  </div>
+</footer>
+
+<a class="back-to-top" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
+
+</body>
+</html>

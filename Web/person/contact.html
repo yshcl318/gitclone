@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="联系同学：邮箱、通讯地址、校园平面图，以及一个完整的留言表单。">
+<title>联系我 · 同学 | 留言与联系方式</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" type="text/css" href="css/reset.css">
+<link rel="stylesheet" type="text/css" href="css/layout.css">
+<link rel="stylesheet" type="text/css" href="css/components.css">
+<link rel="stylesheet" type="text/css" href="css/effects.css">
+
+<style>
+  .contact-card { display: grid; gap: 12px; justify-items: start; }
+  .contact-card img { width: 44px; height: 44px; }
+</style>
+</head>
+
+<body id="top">
+
+<div class="scroll-progress" role="presentation"></div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" title="返回首页">
+      <img src="images/favicon.svg" alt="站点图标" width="34" height="34">
+      <span>同学<small>Student</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="about.html">关于我</a></li>
+        <li><a href="contact.html" aria-current="page">联系我</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="index.html">首页</a></li>
+        <li>联系我</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- ===================== 联系方式 ===================== -->
+  <section class="section" style="padding-block-start: 6px;">
+    <div class="container">
+      <header class="section__head">
+        <h1>怎么找到我</h1>
+        <p>邮件是最靠谱的方式，一般两天内会回。</p>
+      </header>
+
+      <div class="grid grid--3">
+        <div class="card contact-card card--pad">
+          <img src="images/icon-net.svg" alt="邮件图标" width="44" height="44">
+          <h3>电子邮箱</h3>
+          <p><a class="sweep-link" href="mailto:user@example.com">user@example.com</a></p>
+          <p><small>课程作业、技术问题都可以发这里。</small></p>
+        </div>
+
+        <div class="card contact-card card--pad">
+          <img src="images/icon-code.svg" alt="代码图标" width="44" height="44">
+          <h3>代码仓库</h3>
+          <p>
+            <a class="sweep-link" href="https://example.com/github" target="_blank"
+               rel="noopener noreferrer" title="在新窗口打开（示例链接）">github.com/example</a>
+          </p>
+          <p><small>练习代码和课程设计都放在这里。</small></p>
+        </div>
+
+        <div class="card contact-card card--pad">
+          <img src="images/icon-shield.svg" alt="盾牌图标" width="44" height="44">
+          <h3>通讯地址</h3>
+          <address>
+            某某大学 计算机学院<br>
+            3 号楼 402 室<br>
+            <abbr title="邮政编码">邮编</abbr> 332000
+          </address>
+        </div>
+      </div>
+
+      <form class="search-bar" role="search" action="#" method="get"
+            style="margin-block-start: 26px;">
+        <label for="site-search">站内搜索</label>
+        <input type="search" id="site-search" name="q" placeholder="试试输入「技能」「相册」……">
+        <button class="btn btn--sm" type="submit">搜索</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== 校园地图：map / area ===================== -->
+  <section class="section section--tint">
+    <div class="container">
+      <header class="section__head">
+        <h2>校园平面示意图</h2>
+      </header>
+
+      <figure class="area-map" style="margin: 0;">
+        <img src="images/campus-map.svg"
+             alt="校园平面示意图，标注了教学楼、图书馆与实验楼的位置"
+             width="900" height="480" usemap="#campusmap" loading="lazy" decoding="async">
+
+        <map name="campusmap">
+          <area shape="rect" coords="70,130,300,280" href="about.html"
+                alt="教学楼：查看我的个人经历" title="教学楼 → 关于我">
+          <area shape="rect" coords="370,110,560,300" href="index.html"
+                alt="图书馆：回到首页看技能概览" title="图书馆 → 首页">
+          <area shape="rect" coords="630,150,840,290" href="contact.html"
+                alt="实验楼：给同学留言" title="实验楼 → 联系我">
+        </map>
+
+        <figcaption>
+          单击「教学楼」去关于我，单击「图书馆」回首页，单击「实验楼」留在本页留言。
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 留言表单 ===================== -->
+  <section class="section" id="form">
+    <div class="container container--narrow">
+      <header class="section__head">
+        <h2>给我留言</h2>
+        <p>
+          <a class="sweep-link" href="#notice-modal">查看留言须知</a>
+        </p>
+      </header>
+
+      <form class="form" action="mailto:user@example.com" method="post" enctype="text/plain">
+
+        <input type="hidden" name="formVersion" value="2026-09">
+
+        <!-- ---------- 第一组：你的信息 ---------- -->
+        <fieldset>
+          <legend>你的信息</legend>
+
+          <div class="form__row">
+            <div class="form__field">
+              <label class="required" for="name">姓名</label>
+              <input type="text" id="name" name="name" placeholder="怎么称呼你" required
+                     autocomplete="name" maxlength="30">
+            </div>
+
+            <div class="form__field">
+              <label class="required" for="email">电子邮箱</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required
+                     autocomplete="email">
+            </div>
+
+            <div class="form__field">
+              <label for="tel">手机号</label>
+              <input type="tel" id="tel" name="tel" placeholder="选填，格式如 13800000000"
+                     pattern="1[3-9]\d{9}">
+            </div>
+
+            <div class="form__field">
+              <label for="homepage">个人主页</label>
+              <input type="url" id="homepage" name="homepage" placeholder="https://"
+                     value="https://example.com">
+            </div>
+
+            <div class="form__field">
+              <label for="school">学校 / 单位</label>
+              <input type="text" id="school" name="school" list="school-list"
+                     placeholder="输入或从下拉列表中选择">
+              <datalist id="school-list">
+                <option value="某某大学"></option>
+                <option value="某某理工大学"></option>
+                <option value="某某师范大学"></option>
+                <option value="某某职业技术学院"></option>
+              </datalist>
+            </div>
+
+            <div class="form__field">
+              <label for="grade">年级</label>
+              <input type="number" id="grade" name="grade" min="1" max="4" step="1" value="3">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ---------- 第二组：留言内容 ---------- -->
+        <fieldset>
+          <legend>留言内容</legend>
+
+          <div class="form__row">
+            <div class="form__field">
+              <label for="topic">留言主题</label>
+              <select id="topic" name="topic">
+                <optgroup label="技术相关">
+                  <option value="frontend" selected>前端 / CSS 问题</option>
+                  <option value="network">计算机网络</option>
+                  <option value="security">信息安全</option>
+                </optgroup>
+                <optgroup label="其他">
+                  <option value="study">学习方法交流</option>
+                  <option value="coop">组队 / 合作</option>
+                  <option value="other">其他</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form__field">
+              <label for="topics-multi">感兴趣的话题（可多选）</label>
+              <select id="topics-multi" name="topicsMulti" multiple size="4">
+                <option value="html" selected>HTML 语义化</option>
+                <option value="css">CSS 布局</option>
+                <option value="tcp">TCP/IP</option>
+                <option value="linux">Linux</option>
+                <option value="db">数据库</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form__field" style="margin-block-start: 18px;">
+            <label class="required" for="message">详细内容</label>
+            <textarea id="message" name="message" rows="6" cols="50" maxlength="800" required
+                      placeholder="请尽量描述清楚问题背景、你尝试过什么、期望的结果是什么……"></textarea>
+            <small>最多 800 字。</small>
+          </div>
+
+          <div class="form__row" style="margin-block-start: 18px;">
+            <div class="form__field">
+              <label for="reply-date">期望回复日期</label>
+              <input type="date" id="reply-date" name="replyDate" value="2026-10-01">
+            </div>
+
+            <div class="form__field">
+              <label for="reply-time">方便联系的时段</label>
+              <input type="time" id="reply-time" name="replyTime" value="20:00">
+            </div>
+
+            <div class="form__field">
+              <label for="attach">附件</label>
+              <input type="file" id="attach" name="attach" accept="image/*,.pdf,.txt,.zip" multiple>
+              <small>可上传截图或代码文件。</small>
+            </div>
+
+            <div class="form__field">
+              <label for="rating">对本站的评分</label>
+              <input type="range" id="rating" name="rating" min="1" max="10" step="1" value="8">
+              <output for="rating" name="ratingOut">8 分 / 10 分</output>
+            </div>
+          </div>
+
+          <div class="form__field" style="margin-block-start: 18px;">
+            <span style="font-weight: 700; font-size: 14px;">联系方式偏好</span>
+            <ul class="choice-list">
+              <li class="choice"><label><input type="radio" name="contactWay" value="email" checked> 邮件</label></li>
+              <li class="choice"><label><input type="radio" name="contactWay" value="phone"> 电话</label></li>
+              <li class="choice"><label><input type="radio" name="contactWay" value="wechat"> 微信</label></li>
+            </ul>
+          </div>
+
+          <div class="form__field" style="margin-block-start: 18px;">
+            <span style="font-weight: 700; font-size: 14px;">我希望你能</span>
+            <ul class="choice-list">
+              <li class="choice"><label><input type="checkbox" name="expect" value="reply" checked> 回复我</label></li>
+              <li class="choice"><label><input type="checkbox" name="expect" value="keep"> 保密内容</label></li>
+              <li class="choice"><label><input type="checkbox" name="expect" value="cc"> 抄送我的同学</label></li>
+              <li class="choice"><label><input type="checkbox" name="expect" value="sample"> 给我一份示例代码</label></li>
+            </ul>
+          </div>
+        </fieldset>
+
+        <!-- ---------- 操作按钮 ---------- -->
+        <div class="form__actions">
+          <button class="btn" type="submit">发送留言</button>
+          <button class="btn btn--outline" type="reset">重置表单</button>
+          <button class="btn btn--outline" type="button" aria-disabled="true" disabled>草稿（禁用）</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== 留言须知弹层：:target ===================== -->
+  <div class="modal" id="notice-modal" role="dialog" aria-label="留言须知">
+    <a class="lightbox__backdrop" href="#form" title="关闭" aria-label="关闭"></a>
+    <div class="modal__box">
+      <h3 class="deco-title" style="margin-block-end: 14px;">留言须知</h3>
+      <ul style="list-style: disc; padding-inline-start: 20px; display: grid; gap: 8px;">
+        <li>技术问题请带上<strong>报错信息</strong>和你已经试过的方法。</li>
+        <li>课程作业相关的问题，注明课程名称和截止时间。</li>
+        <li>如果是合作邀约，请说明大致的时间安排。</li>
+        <li>邮件一般 <mark>两个工作日内</mark> 回复，节假日可能会慢一些。</li>
+      </ul>
+      <div class="btn-group" style="margin-block-start: 16px;">
+        <a class="btn btn--sm" href="#form">知道了</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <h4>同学 · Student</h4>
+        <p>某某大学 计算机科学与技术<br>2023 级本科生</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="about.html">关于我</a></li>
+          <li><a href="contact.html">联系我</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <address>
+          <a href="mailto:user@example.com">user@example.com</a><br>
+          某某大学 计算机学院 3 号楼 402
+        </address>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <small>© 2026 同学 · 个人主页</small>
+      <small><a href="#top">回到顶部 ↑</a></small>
+    </div>
+  </div>
+</footer>
+
+<a class="back-to-top" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img">
+<defs><linearGradient id="iicon-book" x1="0.179" y1="0.117" x2="0.821" y2="0.883"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="96" height="96" rx="24" fill="url(#iicon-book)"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 30v44"/><path d="M48 30C40 22 28 22 20 26v40c8-4 20-4 28 4"/><path d="M48 30c8-8 20-8 28-4v40c-8-4-20-4-28 4"/></g>
+</svg>

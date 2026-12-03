@@ -1,0 +1,18 @@
+# 构建缓存与产物
+.vs/
+__pycache__/
+*.py[cod]
+bin/
+obj/
+x64/
+*.exe
+*.ilk
+*.pdb
+*.obj
+*.o
+*.tlog
+*.idb
+*.recipe
+
+# 运行期个人数据
+*.dat

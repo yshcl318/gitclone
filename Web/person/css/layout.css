@@ -1,0 +1,431 @@
+@charset "utf-8";
+/* ==========================================================================
+   layout.css — 页面骨架、栅格与响应式
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   容器：居中并限制最大宽度
+   min() 取“最大宽度”和“视口宽减 40px”中的较小值，小屏自然留出边距
+   -------------------------------------------------------------------------- */
+.container {
+  width: min(var(--maxw), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  width: min(780px, calc(100% - 40px));
+}
+
+/* ==========================================================================
+   顶部导航：sticky 吸顶 + Flex 两端对齐
+   ========================================================================== */
+.site-header {
+  position: sticky;          /* 滚动时贴住顶部 */
+  inset-block-start: 0;
+  z-index: 50;               /* 高于正文内容，低于回到顶部按钮 */
+  background-color: rgba(255, 255, 255, .9); /* 旧浏览器兜底 */
+  /* 新版浏览器：按变量混出半透明底色 */
+  background-color: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-block-end: 1px solid var(--line);
+  /* 毛玻璃：让身后滚过的内容虚化 */
+  backdrop-filter: saturate(160%) blur(10px);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+}
+
+/* 品牌区：图标 + 中英文名 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .04em;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.brand small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .22em;
+  text-transform: uppercase; /* 小写字母统一转大写 */
+  color: var(--ink-3);
+}
+
+/* 导航列表：Flex 排布，项之间用伪元素画分隔符 */
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 相邻兄弟选择器：除第一项外，每项前面加一条斜杠 */
+.site-nav li + li::before {
+  content: "/";
+  margin-inline: 2px;
+  color: var(--line);
+}
+
+.site-nav a {
+  display: block;
+  position: relative;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+/* 悬停时的下划线：伪元素 + transform 从左侧展开 */
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 14px;        /* 左右逻辑内缩 */
+  inset-block-end: 4px;
+  height: 2px;
+  background-color: currentColor; /* 跟随文字颜色 */
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--speed) var(--ease);
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.site-nav a:hover {
+  color: var(--brand);
+  background-color: var(--brand-soft);
+}
+
+/* 当前页：用属性选择器高亮 */
+.site-nav a[aria-current="page"] {
+  color: #fff;
+  background-color: var(--brand);
+  font-weight: 700;
+}
+
+.site-nav a[aria-current="page"]::after { transform: scaleX(0); }
+
+/* ==========================================================================
+   首屏 Hero：Grid 双列 + 背景图叠加渐变
+   ========================================================================== */
+.hero {
+  position: relative;   /* 给 ::before 遮罩当定位参照 */
+  overflow: hidden;
+  padding-block: clamp(44px, 6vw, 80px);
+  background-image: url("../images/banner.svg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  color: #fff;
+}
+
+/* 渐变遮罩：压在背景图上、内容之下，保证文字对比度 */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;             /* 四条边都贴 0，等价于 top/right/bottom/left: 0 */
+  background-image: linear-gradient(120deg, rgba(30, 27, 75, .9), rgba(14, 116, 144, .6));
+}
+
+.hero__inner {
+  position: relative;   /* 抬到遮罩之上 */
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  gap: clamp(24px, 5vw, 56px);
+  align-items: center;
+}
+
+/* 子元素之间统一拉开间距，省去逐个写 margin */
+.hero__text > * + * { margin-block-start: 18px; }
+
+.hero__text strong { color: #fde68a; }
+.hero__text em { font-style: normal; text-decoration: underline wavy #67e8f9; }
+
+/* 头像相框：圆形裁切 + 绝对定位的角标 */
+.avatar-frame {
+  position: relative;
+  justify-self: center;
+  width: min(230px, 60vw);
+  aspect-ratio: 1 / 1;   /* 宽高比恒定，不怕图片尺寸不一致 */
+}
+
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* 裁切填充，不变形 */
+  border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, .85);
+  box-shadow: var(--shadow-lg);
+}
+
+.avatar-frame::after {
+  content: "在校生";
+  position: absolute;
+  inset-inline-end: 4px;
+  inset-block-end: 16px;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--green);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+/* 首屏信息条：Flex 自动换行 */
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero__facts li {
+  padding: 6px 14px;
+  font-size: 13.5px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, .12);
+}
+
+.hero__facts mark {
+  background-color: rgba(255, 255, 255, .22);
+  color: #fff;
+}
+
+/* ==========================================================================
+   通用区块
+   ========================================================================== */
+.section { padding-block: clamp(44px, 6vw, 72px); }
+.section--tint { background-color: var(--paper-2); }
+
+.section__head { margin-block-end: 32px; }
+
+/* 区块标题下的小色条：伪元素 + 渐变。h1 与 h2 共用同一套装饰 */
+.section__head :is(h1, h2) {
+  position: relative;
+  padding-block-end: 14px;
+}
+
+.section__head :is(h1, h2)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  width: 64px;
+  height: 4px;
+  border-radius: 2px;
+  background-image: linear-gradient(90deg, var(--brand), var(--brand-2), var(--accent));
+}
+
+.section__head p {
+  margin-block-start: 10px;
+  color: var(--ink-2);
+}
+
+.section__head--center { text-align: center; }
+.section__head--center :is(h1, h2)::after {
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+/* ==========================================================================
+   Grid 工具类
+   ========================================================================== */
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* auto-fit + minmax：列数随容器宽度自动增减，不需要写媒体查询 */
+.grid--auto { grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); }
+.grid--auto-sm { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* ==========================================================================
+   正文 + 侧栏：用 grid-template-areas 给区域起名，排布一目了然
+   ========================================================================== */
+.with-aside {
+  display: grid;
+  gap: calc(var(--gap) * 1.5);
+  grid-template-columns: minmax(0, 1fr) 288px;
+  grid-template-areas: "main side";
+}
+
+.with-aside__main { grid-area: main; min-width: 0; }
+.with-aside__side { grid-area: side; min-width: 0; }
+
+/* 侧栏吸顶：滚动到正文结束前一直贴着视口 */
+.sticky-side {
+  position: sticky;
+  inset-block-start: 88px;
+}
+
+/* ==========================================================================
+   float 图文环绕：老技术，但图文混排依然好用
+   ========================================================================== */
+.float-figure {
+  float: inline-start;                   /* 逻辑方向的“左侧”，自动适配 RTL */
+  width: min(250px, 44%);
+  margin-inline-end: 22px;
+  margin-block-end: 12px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.float-figure figcaption {
+  padding: 8px 12px;
+  background-color: var(--card);
+  color: var(--ink-2);
+}
+
+/* 清除浮动：让后续内容不被图片挤着走 */
+.float-clear { clear: both; }
+
+/* ==========================================================================
+   面包屑导航
+   ========================================================================== */
+.breadcrumb {
+  padding-block: 18px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 用 ::before 画层级箭头 */
+.breadcrumb li + li::before {
+  content: "›";
+  margin-inline-end: 8px;
+  color: var(--ink-3);
+}
+
+.breadcrumb li:last-child { color: var(--ink-2); }
+
+/* ==========================================================================
+   页脚
+   ========================================================================== */
+.site-footer {
+  margin-block-start: 40px;
+  padding-block: 44px 26px;
+  background-color: #1e1b4b;
+  color: #c7d2fe;
+  font-size: 14.5px;
+}
+
+.site-footer a { color: #fff; }
+.site-footer a:hover { color: var(--accent); }
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 28px;
+}
+
+.site-footer h4 {
+  margin-block-end: 10px;
+  color: #fff;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-start: 28px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid rgba(199, 210, 254, .25);
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   回到顶部：fixed 定位，始终悬浮在视口右下角
+   ========================================================================== */
+.back-to-top {
+  position: fixed;
+  inset-inline-end: 22px;
+  inset-block-end: 22px;
+  z-index: 40;
+  display: grid;
+  place-items: center;   /* 居中对齐的简写：align + justify */
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--brand);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  box-shadow: var(--shadow-lg);
+}
+
+.back-to-top:hover {
+  background-color: var(--brand-deep);
+  color: #fff;
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   响应式断点
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* 侧栏落回正文下方：只需重排区域名 */
+  .with-aside {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "main"
+      "side";
+  }
+
+  .sticky-side { position: static; }
+  
+}
+
+@media (max-width: 720px) {
+  .site-header__inner { min-height: 60px; }
+  .site-nav ul { gap: 0; }
+  .site-nav li + li::before { content: none; }
+  .site-nav a { padding: 7px 10px; font-size: 13.5px; }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+  .hero__facts { justify-content: center; }
+  .avatar-frame { order: -1; width: min(180px, 52vw); } /* 小屏头像排到文字上方 */
+
+  .grid--2,
+  .grid--3 { grid-template-columns: minmax(0, 1fr); }
+
+  .float-figure {
+    float: none;
+    width: 100%;
+    margin-inline-end: 0;
+  }
+
+  .breadcrumb { padding-block: 12px; }
+}

@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="同学" />
+    <meta
+      name="description"
+      content="同学的个人主页——某某大学计算机科学与技术专业本科生，关注网络安全与 Web 前端。"
+    />
+    <meta
+      name="keywords"
+      content="同学,个人主页,计算机科学与技术,网络安全,Web前端"
+    />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>同学 · 个人主页 | 首页</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="stylesheet" type="text/css" href="css/reset.css" />
+    <link rel="stylesheet" type="text/css" href="css/layout.css" />
+    <link rel="stylesheet" type="text/css" href="css/components.css" />
+    <link rel="stylesheet" type="text/css" href="css/effects.css" />
+
+    <style>
+      .hero__wave {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: -1px;
+        display: block;
+        width: 100%;
+        height: 46px;
+      }
+
+      .hero__wave path {
+        fill: var(--paper);
+      }
+    </style>
+  </head>
+
+  <body id="top">
+    <div class="scroll-progress" role="presentation"></div>
+
+    <!-- ===================== 顶部导航 ===================== -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html" title="返回首页">
+          <img src="images/favicon.svg" alt="站点图标" width="34" height="34" />
+          <span>
+            同学
+            <small>Student</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="index.html" aria-current="page">首页</a></li>
+            <li><a href="about.html">关于我</a></li>
+            <li><a href="contact.html">联系我</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===================== 首屏 ===================== -->
+      <section class="hero">
+        <div class="container hero__inner">
+          <div class="hero__text reveal">
+            <hgroup>
+              <h1><span class="text-gradient">你好，我是同学</span></h1>
+              <h2
+                class="text-stroke"
+                style="font-size: clamp(15px, 2.2vw, 22px)"
+              >
+                Computer Science Student
+              </h2>
+            </hgroup>
+
+            <p>
+              某某大学<strong>计算机科学与技术</strong>专业 2023
+              级本科生。喜欢把复杂的东西
+              <em>拆开</em>看看它们怎么跑起来——从一行 HTML
+              到一个数据包，都值得琢磨。
+              <span class="cursor" aria-hidden="true"></span>
+            </p>
+
+            <ul class="hero__facts">
+              <li><abbr title="某某大学">XXU</abbr> · 计算机科学与技术</li>
+              <li>2023 级本科生</li>
+              <li>坐标 <mark>江西 · 九江</mark></li>
+              <li>
+                更新于 <time datetime="2026-09-25">2026 年 9 月 25 日</time>
+              </li>
+            </ul>
+
+            <div class="btn-group">
+              <a class="btn" href="about.html" title="查看我的个人经历"
+                >认识我</a
+              >
+              <a class="btn btn--ghost" href="contact.html" title="给我留言"
+                >联系我</a
+              >
+            </div>
+
+            <p>
+              <small>
+                旧版主页已于 <del datetime="2025-12-01">2025 年 12 月</del>
+                <ins datetime="2026-03-01">2026 年 3 月</ins>
+                停止更新，本页为全新改版。
+              </small>
+            </p>
+          </div>
+
+          <figure class="avatar-frame reveal reveal--d2">
+            <img
+              src="images/avatar.svg"
+              alt="同学的头像插画"
+              width="320"
+              height="320"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        </div>
+
+        <svg
+          class="hero__wave"
+          viewBox="0 0 1440 60"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,30 C240,62 480,0 720,14 C960,28 1200,62 1440,30 L1440,60 L0,60 Z"
+          />
+        </svg>
+      </section>
+
+      <!-- ===================== 数据概览 ===================== -->
+      <section class="section">
+        <div class="container">
+          <ul class="stat-row">
+            <li class="stat reveal"><b>3</b><span>学年的在校时光</span></li>
+            <li class="stat reveal reveal--d1">
+              <b>12</b><span>完成的课程设计</span>
+            </li>
+            <li class="stat reveal reveal--d2">
+              <b>6</b><span>常用编程语言</span>
+            </li>
+            <li class="stat reveal reveal--d3">
+              <b>2</b><span>次校级学科竞赛获奖</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== 技能概览 ===================== -->
+      <section class="section section--tint">
+        <div class="container">
+          <header class="section__head">
+            <h2>技能概览</h2>
+          </header>
+
+          <div class="grid grid--2">
+            <ul class="skill-list">
+              <li>
+                <div class="skill__head">
+                  <b>HTML / CSS</b><small>90%</small>
+                </div>
+                <progress class="skill-bar" value="90" max="100">90%</progress>
+              </li>
+              <li>
+                <div class="skill__head"><b>Python</b><small>85%</small></div>
+                <progress class="skill-bar" value="85" max="100">85%</progress>
+              </li>
+              <li>
+                <div class="skill__head">
+                  <b>计算机网络</b><small>78%</small>
+                </div>
+                <progress class="skill-bar" value="78" max="100">78%</progress>
+              </li>
+              <li>
+                <div class="skill__head"><b>Java</b><small>70%</small></div>
+                <progress class="skill-bar" value="70" max="100">70%</progress>
+              </li>
+              <li>
+                <div class="skill__head">
+                  <b>数据库 / SQL</b><small>62%</small>
+                </div>
+                <progress class="skill-bar" value="62" max="100">62%</progress>
+              </li>
+              <li>
+                <div class="skill__head">
+                  <b>本周学习时长</b><small>24 / 30 小时</small>
+                </div>
+                <meter
+                  class="skill-bar"
+                  value="24"
+                  min="0"
+                  max="30"
+                  low="10"
+                  high="26"
+                  optimum="28"
+                >
+                  24 小时（满分 30）
+                </meter>
+              </li>
+            </ul>
+
+            <figure class="card card--pad">
+              <figcaption>
+                <h3 class="deco-title" style="margin-block-end: 14px">
+                  学习时间分配
+                </h3>
+              </figcaption>
+
+              <svg
+                class="bar-chart"
+                viewBox="0 0 340 200"
+                width="100%"
+                height="200"
+                role="img"
+                aria-label="学习时间分配柱状图：专业课程 40%，实验实训 25%，自学拓展 22%，社团活动 13%"
+              >
+                <g class="chart-track">
+                  <rect x="20" y="150" width="60" height="40" rx="6" />
+                  <rect x="100" y="150" width="60" height="40" rx="6" />
+                  <rect x="180" y="150" width="60" height="40" rx="6" />
+                  <rect x="260" y="150" width="60" height="40" rx="6" />
+                </g>
+                <g class="chart-bar">
+                  <rect x="20" y="90" width="60" height="56" rx="6" />
+                  <rect x="100" y="118" width="60" height="28" rx="6" />
+                  <rect x="180" y="128" width="60" height="18" rx="6" />
+                  <rect x="260" y="142" width="60" height="4" rx="2" />
+                </g>
+                <g class="chart-value" text-anchor="middle">
+                  <text x="50" y="82">40%</text>
+                  <text x="130" y="110">25%</text>
+                  <text x="210" y="120">22%</text>
+                  <text x="290" y="134">13%</text>
+                </g>
+                <g class="chart-label" text-anchor="middle">
+                  <text x="50" y="196">专业课程</text>
+                  <text x="130" y="196">实验实训</text>
+                  <text x="210" y="196">自学拓展</text>
+                  <text x="290" y="196">社团活动</text>
+                </g>
+              </svg>
+
+              <figcaption>
+                <small>数据为本人估算，仅用于示意。</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3 class="deco-title" style="margin-block: 42px 20px">
+            分科目掌握度
+          </h3>
+          <ul class="ring-list">
+            <li>
+              <figure>
+                <div class="ring" style="--p: 90"><span>90%</span></div>
+                <figcaption>HTML / CSS</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <div class="ring" style="--p: 85"><span>85%</span></div>
+                <figcaption>Python</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <div class="ring" style="--p: 78"><span>78%</span></div>
+                <figcaption>计算机网络</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <div class="ring" style="--p: 70"><span>70%</span></div>
+                <figcaption>Java</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <div class="ring" style="--p: 62"><span>62%</span></div>
+                <figcaption>数据库 / SQL</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== 技术作品 ===================== -->
+      <section class="section section--tint">
+        <div class="container">
+          <header class="section__head">
+            <h2>技术作品</h2>
+          </header>
+
+          <div class="grid grid--auto work">
+            <article class="card">
+              <div class="card__media">
+                <img
+                  src="images/gallery-1.jpg"
+                  srcset="
+                    images/gallery-1-sm.jpg 400w,
+                    images/gallery-1.jpg    800w
+                  "
+                  sizes="(max-width: 720px) 90vw, 340px"
+                  alt="峡湾风景：蓝色水面与两侧陡峭山崖"
+                  width="800"
+                  height="560"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="card__ribbon"></span>
+              </div>
+              <div class="card__body">
+                <h3>个人主页</h3>
+                <p>
+                  纯手写 HTML +
+                  CSS，不使用任何框架与脚本，包含三个页面与响应式布局。
+                </p>
+                <div class="card__foot">
+                  <span>HTML · CSS</span>
+                  <span class="badge badge--brand">进行中</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__media">
+                <img
+                  src="images/gallery-2.jpg"
+                  srcset="
+                    images/gallery-2-sm.jpg 400w,
+                    images/gallery-2.jpg    800w
+                  "
+                  sizes="(max-width: 720px) 90vw, 340px"
+                  alt="橙红色岩层地貌，山顶云雾缭绕"
+                  width="800"
+                  height="560"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="card__ribbon"></span>
+              </div>
+              <div class="card__body">
+                <h3>日志分析工具</h3>
+                <p>
+                  读取服务器日志，统计访问来源与错误分布，输出可视化图表。校级竞赛参赛作品。
+                </p>
+                <div class="card__foot">
+                  <span>Python</span>
+                  <span class="badge badge--green">已交付</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__media">
+                <img
+                  src="images/gallery-3.jpg"
+                  srcset="
+                    images/gallery-3-sm.jpg 400w,
+                    images/gallery-3.jpg    800w
+                  "
+                  sizes="(max-width: 720px) 90vw, 340px"
+                  alt="云雾中的绿色丘陵与蜿蜒山路"
+                  width="800"
+                  height="560"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="card__ribbon"></span>
+              </div>
+              <div class="card__body">
+                <h3>学生成绩管理系统</h3>
+                <p>
+                  Java 桌面程序，配合 SQL Server
+                  存储数据。支持增删改查、成绩统计与导出。
+                </p>
+                <div class="card__foot">
+                  <span>Java · SQL Server</span>
+                  <span class="badge badge--amber">课程设计</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================== 相册 ===================== -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <figure class="blend-banner" style="margin-block-end: 36px">
+            <img
+              src="images/gallery-6.jpg"
+              alt=""
+              aria-hidden="true"
+              width="800"
+              height="560"
+            />
+            <div class="blend-banner__text">
+              <h2 class="text-glow" style="font-size: clamp(22px, 3.4vw, 32px)">
+                除了代码，我还在看这些
+              </h2>
+              <p style="max-width: 52ch">
+                照片大多是随手拍的。构图谈不上讲究，但每次翻回去，
+                都能想起当时是什么天气、在等什么。
+              </p>
+            </div>
+          </figure>
+
+          <header class="section__head">
+            <h2>随手拍的风景</h2>
+          </header>
+
+          <div class="gallery">
+            <figure>
+              <a href="#lightbox-1" title="点击查看大图">
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="images/gallery-1-sm.jpg"
+                    type="image/jpeg"
+                  />
+                  <img
+                    src="images/gallery-1.jpg"
+                    alt="峡湾：蓝色水面与两侧陡峭山崖"
+                    width="800"
+                    height="560"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                <b>峡湾</b>
+                拍摄于 <time datetime="2026-04-05">2026 年 4 月</time>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <a href="#lightbox-2" title="点击查看大图">
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="images/gallery-2-sm.jpg"
+                    type="image/jpeg"
+                  />
+                  <img
+                    src="images/gallery-2.jpg"
+                    alt="橙红色岩层地貌，山顶云雾缭绕"
+                    width="800"
+                    height="560"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                <b>红岩</b>
+                拍摄于 <time datetime="2026-05-18">2026 年 5 月</time>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <a href="#lightbox-3" title="点击查看大图">
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="images/gallery-3-sm.jpg"
+                    type="image/jpeg"
+                  />
+                  <img
+                    src="images/gallery-3.jpg"
+                    alt="云雾中的绿色丘陵与蜿蜒山路"
+                    width="800"
+                    height="560"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                <b>高地</b>
+                拍摄于 <time datetime="2026-06-22">2026 年 6 月</time>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <a href="#lightbox-4" title="点击查看大图">
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="images/gallery-4-sm.jpg"
+                    type="image/jpeg"
+                  />
+                  <img
+                    src="images/gallery-4.jpg"
+                    alt="蓝天下的雪山与冰川，前景岩石覆着积雪"
+                    width="800"
+                    height="560"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                <b>雪线</b>
+                拍摄于 <time datetime="2026-07-12">2026 年 7 月</time>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <a href="#lightbox-5" title="点击查看大图">
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="images/gallery-5-sm.jpg"
+                    type="image/jpeg"
+                  />
+                  <img
+                    src="images/gallery-5.jpg"
+                    alt="森林中的瀑布，四周是湿润的绿色苔藓"
+                    width="800"
+                    height="560"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                <b>林间瀑布</b>
+                拍摄于 <time datetime="2026-08-09">2026 年 8 月</time>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <a href="#lightbox-6" title="点击查看大图">
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="images/gallery-6-sm.jpg"
+                    type="image/jpeg"
+                  />
+                  <img
+                    src="images/gallery-6.jpg"
+                    alt="海岸边的白色礁石与清澈的海水"
+                    width="800"
+                    height="560"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                <b>海岸礁石</b>
+                拍摄于 <time datetime="2026-09-02">2026 年 9 月</time>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================== 常用方向 ===================== -->
+      <section class="section section--tint">
+        <div class="container">
+          <header class="section__head section__head--center">
+            <h2>我常打交道的方向</h2>
+          </header>
+
+          <div class="grid grid--auto-sm">
+            <div class="icon-card tilt">
+              <img
+                src="images/icon-code.svg"
+                alt="代码图标"
+                width="52"
+                height="52"
+              />
+              <span>Web 前端</span>
+            </div>
+            <div class="icon-card tilt">
+              <img
+                src="images/icon-net.svg"
+                alt="网络节点图标"
+                width="52"
+                height="52"
+              />
+              <span>计算机网络</span>
+            </div>
+            <div class="icon-card tilt">
+              <img
+                src="images/icon-shield.svg"
+                alt="盾牌图标"
+                width="52"
+                height="52"
+              />
+              <span>信息安全</span>
+            </div>
+            <div class="icon-card tilt">
+              <img
+                src="images/icon-camera.svg"
+                alt="相机图标"
+                width="52"
+                height="52"
+              />
+              <span>摄影</span>
+            </div>
+            <div class="icon-card tilt">
+              <img
+                src="images/icon-book.svg"
+                alt="书籍图标"
+                width="52"
+                height="52"
+              />
+              <span>阅读</span>
+            </div>
+            <div class="icon-card tilt">
+              <img
+                src="images/icon-music.svg"
+                alt="音符图标"
+                width="52"
+                height="52"
+              />
+              <span>音乐</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 最新动态 ===================== -->
+      <section class="section" id="dynamic">
+        <div class="container container--narrow">
+          <header class="section__head">
+            <h2>最新动态</h2>
+          </header>
+
+          <div class="accordion">
+            <details open>
+              <summary>2026 年 9 月 · 开始系统学习 Web 前端</summary>
+              <div class="accordion__body">
+                <p>
+                  把 HTML 语义化与 CSS 布局重新捋了一遍，顺手做了这个个人主页。
+                  目前已经能熟练使用 Flexbox 和 Grid，正在啃
+                  <ruby
+                    >渐进增强<rp>(</rp><rt>progressive enhancement</rt
+                    ><rp>)</rp></ruby
+                  >
+                  这套思路。
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>2026 年 6 月 · 校级程序设计竞赛二等奖</summary>
+              <div class="accordion__body">
+                <p>
+                  和两位同学组队，用 Python 完成了一个日志分析工具。
+                  我负责数据解析和可视化部分，第一次体会到
+                  <q cite="指导老师评语">把需求拆成小步骤</q> 有多重要。
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                2026 年 3 月 · 通过
+                <abbr title="全国大学英语四级考试">CET-4</abbr>
+              </summary>
+              <div class="accordion__body">
+                <p>
+                  分数 5<sup>xx</sup>
+                  分，接下来准备六级。顺便记一下当时用的背词技巧： 每天固定
+                  <var>40</var> 个新词，第二天先复习再学新词。
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>2025 年 12 月 · 完成第一台个人服务器环境搭建</summary>
+              <div class="accordion__body">
+                <p>
+                  在虚拟机里装了 Linux，配好
+                  <abbr title="Apache HTTP Server">Apache</abbr>
+                  和 MySQL，把课程作业跑了起来。踩了不少坑，比如
+                  <abbr title="Web 服务器进程的运行身份">www-data</abbr>
+                  的目录权限问题。 遇到报错时按 <kbd>Ctrl</kbd> +
+                  <kbd>Alt</kbd> + <kbd>T</kbd> 唤出终端查日志，最常见的提示是
+                  <samp>Permission denied</samp>。
+                </p>
+                <p>
+                  长路径换行演示：
+                  <small>
+                    /var/www/<wbr />html/<wbr />projects/<wbr />2025/<wbr />report/<wbr />final-v1.pdf
+                  </small>
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 座右铭 ===================== -->
+      <section class="section">
+        <div class="container container--narrow">
+          <blockquote class="quote" cite="https://example.com/quote">
+            <p>纸上得来终觉浅，绝知此事要躬行。</p>
+            <footer>—— <cite>陆游《冬夜读书示子聿》</cite></footer>
+          </blockquote>
+
+          <img
+            class="divider"
+            src="images/divider.svg"
+            alt=""
+            width="400"
+            height="40"
+            aria-hidden="true"
+          />
+
+          <p class="drop-cap">
+            我的学习方式很朴素：先照着做一遍，再试着改坏它，最后弄清楚为什么它会坏。
+            这个方法在配置服务器、写页面、抓数据包的时候都用得上。
+            如果你也在学这些，欢迎随时<a class="sweep-link" href="contact.html"
+              >找我聊聊</a
+            >。
+          </p>
+
+          <noscript>
+            <p class="notice notice--info" style="margin-block-start: 20px">
+              <strong>提示：</strong>本站没有使用任何
+              JavaScript，禁用脚本也能完整浏览。
+            </p>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- ===================== 灯箱（:target 弹层） ===================== -->
+      <div
+        class="lightbox"
+        id="lightbox-1"
+        role="dialog"
+        aria-label="放大的图片：峡湾"
+      >
+        <a
+          class="lightbox__backdrop"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+        ></a>
+        <a
+          class="lightbox__close"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+          >×</a
+        >
+        <div>
+          <img
+            src="images/gallery-1.jpg"
+            alt="峡湾：蓝色水面与两侧陡峭山崖，放大版"
+            width="800"
+            height="560"
+          />
+          <p class="lightbox__caption">峡湾 · 2026 年 4 月</p>
+        </div>
+      </div>
+
+      <div
+        class="lightbox"
+        id="lightbox-2"
+        role="dialog"
+        aria-label="放大的图片：红岩"
+      >
+        <a
+          class="lightbox__backdrop"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+        ></a>
+        <a
+          class="lightbox__close"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+          >×</a
+        >
+        <div>
+          <img
+            src="images/gallery-2.jpg"
+            alt="橙红色岩层地貌，山顶云雾缭绕，放大版"
+            width="800"
+            height="560"
+          />
+          <p class="lightbox__caption">红岩 · 2026 年 5 月</p>
+        </div>
+      </div>
+
+      <div
+        class="lightbox"
+        id="lightbox-3"
+        role="dialog"
+        aria-label="放大的图片：高地"
+      >
+        <a
+          class="lightbox__backdrop"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+        ></a>
+        <a
+          class="lightbox__close"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+          >×</a
+        >
+        <div>
+          <img
+            src="images/gallery-3.jpg"
+            alt="云雾中的绿色丘陵与蜿蜒山路，放大版"
+            width="800"
+            height="560"
+          />
+          <p class="lightbox__caption">高地 · 2026 年 6 月</p>
+        </div>
+      </div>
+
+      <div
+        class="lightbox"
+        id="lightbox-4"
+        role="dialog"
+        aria-label="放大的图片：雪线"
+      >
+        <a
+          class="lightbox__backdrop"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+        ></a>
+        <a
+          class="lightbox__close"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+          >×</a
+        >
+        <div>
+          <img
+            src="images/gallery-4.jpg"
+            alt="蓝天下的雪山与冰川，放大版"
+            width="800"
+            height="560"
+          />
+          <p class="lightbox__caption">雪线 · 2026 年 7 月</p>
+        </div>
+      </div>
+
+      <div
+        class="lightbox"
+        id="lightbox-5"
+        role="dialog"
+        aria-label="放大的图片：林间瀑布"
+      >
+        <a
+          class="lightbox__backdrop"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+        ></a>
+        <a
+          class="lightbox__close"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+          >×</a
+        >
+        <div>
+          <img
+            src="images/gallery-5.jpg"
+            alt="森林中的瀑布与绿色苔藓，放大版"
+            width="800"
+            height="560"
+          />
+          <p class="lightbox__caption">林间瀑布 · 2026 年 8 月</p>
+        </div>
+      </div>
+
+      <div
+        class="lightbox"
+        id="lightbox-6"
+        role="dialog"
+        aria-label="放大的图片：海岸礁石"
+      >
+        <a
+          class="lightbox__backdrop"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+        ></a>
+        <a
+          class="lightbox__close"
+          href="#gallery"
+          title="关闭"
+          aria-label="关闭"
+          >×</a
+        >
+        <div>
+          <img
+            src="images/gallery-6.jpg"
+            alt="海岸边的白色礁石与清澈海水，放大版"
+            width="800"
+            height="560"
+          />
+          <p class="lightbox__caption">海岸礁石 · 2026 年 9 月</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================== 页脚 ===================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <h4>同学 · Student</h4>
+            <p>某某大学 计算机科学与技术<br />2023 级本科生</p>
+          </div>
+
+          <div>
+            <h4>站内导航</h4>
+            <ul>
+              <li><a href="index.html">首页</a></li>
+              <li><a href="about.html">关于我</a></li>
+              <li><a href="contact.html">联系我</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>联系方式</h4>
+            <address>
+              <a href="mailto:user@example.com">user@example.com</a><br />
+              某某大学 计算机学院 3 号楼 402
+            </address>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <small>© 2026 同学 · 个人主页 · 手写 HTML + CSS 构建</small>
+          <small><a href="#top">回到顶部 ↑</a></small>
+        </div>
+      </div>
+    </footer>
+
+    <a class="back-to-top" href="#top" title="回到顶部" aria-label="回到顶部"
+      >↑</a
+    >
+  </body>
+</html>

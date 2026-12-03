@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的家乡 · 九江 | 吴头楚尾，浔阳故郡</title>
+<meta name="description" content="我的家乡——江西省九江市，古称浔阳、柴桑、江州，素有「吴头楚尾」之称。收录九江的历史沿革、风景名胜、特色美食与历史名人。">
+<style>
+:root{
+  --ink:#20323a; --ink-soft:#5d7078;
+  --jade:#0e6b63; --jade-deep:#0a4f49;
+  --gold:#c8963c;
+  --paper:#f7f4ee; --paper-2:#efeae0; --line:#e2ddd2;
+  --radius:14px; --maxw:1100px;
+  --serif:"Songti SC",SimSun,Georgia,serif;
+  --sans:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.85;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.35;font-weight:700;}
+p{margin:0;}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+dl,dd{margin:0;}
+.wrap{width:min(var(--maxw),calc(100% - 40px));margin-inline:auto;}
+
+/* ---------- 导航 ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s;}
+.nav__inner{width:min(var(--maxw),calc(100% - 40px));margin-inline:auto;height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.12em;color:#fff;transition:color .3s;}
+.nav.scrolled,.nav.menu-open{background:rgba(247,244,238,.93);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);}
+.nav.scrolled .brand,.nav.menu-open .brand{color:var(--ink);}
+.menu{display:flex;gap:4px;}
+.menu a{display:block;padding:8px 14px;border-radius:999px;font-size:14.5px;color:rgba(255,255,255,.9);transition:.25s;}
+.nav.scrolled .menu a,.nav.menu-open .menu a{color:var(--ink-soft);}
+.menu a:hover{background:rgba(255,255,255,.2);color:#fff;}
+.nav.scrolled .menu a:hover,.nav.menu-open .menu a:hover{background:rgba(14,107,99,.1);color:var(--jade);}
+.menu a.active{background:rgba(255,255,255,.22);color:#fff;font-weight:700;}
+.nav.scrolled .menu a.active,.nav.menu-open .menu a.active{background:rgba(14,107,99,.12);color:var(--jade);}
+.burger{display:none;width:40px;height:40px;border:0;padding:0;background:transparent;cursor:pointer;position:relative;}
+.burger i{position:absolute;left:9px;width:22px;height:2px;border-radius:2px;background:#fff;transition:.3s;}
+.nav.scrolled .burger i,.nav.menu-open .burger i{background:var(--ink);}
+.burger i:nth-child(1){top:13px;}
+.burger i:nth-child(2){top:19px;}
+.burger i:nth-child(3){top:25px;}
+.burger.open i:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger.open i:nth-child(2){opacity:0;}
+.burger.open i:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;padding:132px 0 84px;
+  background:linear-gradient(160deg,#0b3239 0%,#0e6b63 52%,#128276 78%,#0a4f49 100%);}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 70% at 82% 10%,rgba(200,150,60,.34),rgba(200,150,60,0) 62%);}
+.hero__inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;}
+.hero__kicker{font-size:13px;font-weight:700;letter-spacing:.34em;color:var(--gold);margin-bottom:18px;}
+.hero h1{font-size:clamp(32px,4.4vw,54px);letter-spacing:.14em;}
+.hero h1 span{display:block;margin-top:8px;font-size:1.16em;letter-spacing:.24em;color:var(--gold);}
+.hero__sub{margin-top:24px;font-size:16.5px;line-height:1.9;color:rgba(255,255,255,.86);max-width:32ch;}
+.hero__btn{display:inline-block;margin-top:34px;padding:13px 34px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:15px;letter-spacing:.14em;transition:.3s;}
+.hero__btn:hover{background:#fff;border-color:#fff;color:var(--jade-deep);}
+.hero__pic{max-width:380px;justify-self:center;}
+.hero__pic img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.72);}
+.hero__pic figcaption{margin-top:14px;font-size:13px;letter-spacing:.1em;text-align:center;color:rgba(255,255,255,.62);}
+
+/* ---------- 通用区块 ---------- */
+.section{padding:88px 0;}
+.section--tint{background:var(--paper-2);}
+.head{margin-bottom:46px;text-align:center;}
+.head .kicker{font-size:12.5px;font-weight:700;letter-spacing:.3em;color:var(--gold);margin-bottom:12px;}
+.head h2{position:relative;font-size:clamp(24px,3.4vw,34px);letter-spacing:.08em;padding-bottom:18px;}
+.head h2::after{content:"";position:absolute;left:50%;bottom:0;width:56px;height:3px;border-radius:2px;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--jade),var(--gold));}
+.head p{margin-top:16px;font-size:15px;color:var(--ink-soft);}
+
+/* ---------- 城市概况 ---------- */
+.intro{max-width:74ch;margin:0 auto 42px;font-size:16px;text-align:center;color:#33474f;}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;}
+.fact{padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);}
+.fact dt{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);margin-bottom:6px;}
+.fact dd{font-size:15px;}
+
+/* ---------- 历史时间轴 ---------- */
+.timeline{max-width:840px;margin-inline:auto;border-left:2px solid rgba(14,107,99,.3);}
+.tl{position:relative;padding:0 0 34px 30px;}
+.tl:last-child{padding-bottom:0;}
+.tl::before{content:"";position:absolute;left:-9px;top:3px;width:14px;height:14px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--jade);}
+.section--tint .tl::before{background:var(--paper-2);}
+.tl h3{font-size:19px;margin-bottom:8px;}
+.tl h3 span{margin-left:10px;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:.08em;color:var(--gold);}
+.tl p{font-size:15.5px;color:var(--ink-soft);}
+
+/* ---------- 卡片 ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;}
+.card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:transform .3s,box-shadow .3s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 34px -22px rgba(16,58,54,.5);}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+.card__body{padding:22px 24px 26px;}
+.card__body h3{font-size:19px;}
+.card__body .meta{margin:4px 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--gold);}
+.card__body p{font-size:14.8px;line-height:1.8;color:var(--ink-soft);}
+.card--person img{aspect-ratio:3/4;}
+
+/* ---------- 页脚 ---------- */
+.footer{padding:46px 0;text-align:center;font-size:14px;color:rgba(255,255,255,.78);background:var(--jade-deep);}
+.footer strong{display:block;margin-bottom:14px;font-family:var(--serif);font-size:17px;letter-spacing:.12em;color:#fff;}
+.footer p + p{margin-top:6px;}
+
+/* ---------- 回到顶部 ---------- */
+.totop{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border:0;border-radius:50%;background:var(--jade);
+  color:#fff;font-size:19px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;
+  box-shadow:0 10px 24px -10px rgba(10,79,73,.85);}
+.totop.show{opacity:1;pointer-events:auto;}
+.totop:hover{background:var(--jade-deep);}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:860px){
+  html{scroll-padding-top:62px;}
+  .section{padding:62px 0;}
+  .nav__inner{height:60px;}
+  .burger{display:block;}
+  .menu{position:absolute;top:60px;left:0;right:0;display:none;flex-direction:column;gap:0;
+    background:rgba(247,244,238,.98);padding:8px 0 14px;box-shadow:0 14px 24px -18px rgba(0,0,0,.4);}
+  .menu.open{display:flex;}
+  .menu a{padding:13px 26px;border-radius:0;}
+  .hero{padding:104px 0 64px;}
+  .hero__inner{grid-template-columns:1fr;gap:38px;}
+  .hero__sub{max-width:none;}
+  .hero__pic{max-width:300px;}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#hero">九江 · 我的家乡</a>
+    <nav class="menu" id="menu">
+      <a href="#overview">城市概况</a>
+      <a href="#history">历史沿革</a>
+      <a href="#scenery">风景名胜</a>
+      <a href="#food">特色美食</a>
+      <a href="#people">历史名人</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="展开导航菜单"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap hero__inner">
+    <div>
+      <p class="hero__kicker">江西 · 九江</p>
+      <h1>我的家乡<span>九江</span></h1>
+      <p class="hero__sub">吴头楚尾，浔阳故郡。一座坐落于长江中下游南岸、鄱阳湖畔的千年古城。</p>
+      <a class="hero__btn" href="#overview">走进九江</a>
+    </div>
+    <figure class="hero__pic">
+      <img src="风景/庐山.jpg" alt="庐山瀑布">
+      <figcaption>庐山 · 又名匡山、匡庐</figcaption>
+    </figure>
+  </div>
+</section>
+
+<main>
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Overview</p>
+        <h2>城市概况</h2>
+      </div>
+      <p class="intro">九江，古称浔阳、柴桑、江州、湓城、德化，地处长江中下游南岸、鄱阳湖畔，为江西省北部门户。春秋时其地分属吴、楚，故有「吴头楚尾」之称；自秦置九江郡以来，历代为州、郡、路、府治所，是一座有着两千余年建置史的江畔古城。</p>
+      <dl class="facts">
+        <div class="fact"><dt>古 称</dt><dd>浔阳 · 柴桑 · 江州 · 湓城 · 德化</dd></div>
+        <div class="fact"><dt>别 称</dt><dd>吴头楚尾</dd></div>
+        <div class="fact"><dt>建置之始</dt><dd>秦王政二十四年（前 223 年）设九江郡</dd></div>
+        <div class="fact"><dt>建 市</dt><dd>1949 年 7 月析九江县城厢设九江市</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="history">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">History</p>
+        <h2>历史沿革</h2>
+        <p>从先秦的吴楚之地，到今日的长江之滨，九江的建置走过两千二百余年。</p>
+      </div>
+      <div class="timeline">
+        <article class="tl">
+          <h3>先秦 <span>— 前 223 年</span></h3>
+          <p>夏、商时期，九江境地分属荆州、扬州。春秋时分别属吴国、楚国，故有「吴头楚尾」之称。商代设艾侯国，建都于修河上游，辖今修水、铜鼓、武宁、永修一带。</p>
+        </article>
+        <article class="tl">
+          <h3>秦汉 <span>前 223 — 220 年</span></h3>
+          <p>秦王政二十四年（前 223 年）秦灭楚，设九江郡，辖今江西大部，郡治寿春。汉高帝六年（前 201 年）设豫章郡，领县十八，九江境内有彭泽、历陵、柴桑、艾、海昏等五县。</p>
+        </article>
+        <article class="tl">
+          <h3>三国两晋南北朝 <span>220 — 589 年</span></h3>
+          <p>三国时属孙吴，柴桑隶武昌郡。西晋永兴元年（304 年）合寻阳、柴桑立寻阳郡。东晋咸和年间郡治与县治由江北迁至柴桑，咸康六年（340 年）江州州治移驻寻阳，至此州、郡、县三级同治。梁太清二年（548 年）寻阳郡治迁入湓城，即今九江市区。</p>
+        </article>
+        <article class="tl">
+          <h3>隋唐五代十国 <span>589 — 978 年</span></h3>
+          <p>隋大业三年（607 年）江州郡改为九江郡。唐武德四年（621 年）废郡复州，江州领湓城、浔阳、彭泽三县。开元二十一年（733 年）分江南道为江南西道，江州辖浔阳、彭泽、都昌三县。南唐升元三年（939 年）江州设奉化军，改浔阳县为德化县。</p>
+        </article>
+        <article class="tl">
+          <h3>宋元 <span>978 — 1368 年</span></h3>
+          <p>北宋太平兴国七年（982 年）设南康军，治星子，辖星子、都昌、建昌三县。南宋绍兴二年（1132 年）江州改属江南西路。元至元十四年（1277 年）升江州路，改南康军为南康路。至正二十一年（1361 年）朱元璋攻下江州，改江州路为九江府。</p>
+        </article>
+        <article class="tl">
+          <h3>明清 <span>1368 — 1912 年</span></h3>
+          <p>明洪武九年（1376 年）改江西行省为江西等处承宣布政使司，九江道辖九江、南康、饶州三府；其中九江府辖德化、德安、瑞昌、湖口、彭泽五县。清代九江境内各县隶属仍承明制。</p>
+        </article>
+        <article class="tl">
+          <h3>中华民国 <span>1912 — 1949 年</span></h3>
+          <p>民国元年（1912 年）废府制。民国三年（1914 年）全省设四道，浔阳道辖二十县；同年为避免道、县同名，改德化为九江县、义宁为修水县、建昌为永修县。民国十五年（1926 年）废道，各县均直属省政府。</p>
+        </article>
+        <article class="tl">
+          <h3>中华人民共和国 <span>1949 年至今</span></h3>
+          <p>1949 年 5 月 7 日九江解放，同年 7 月 19 日设九江专员公署，析九江县城厢设九江市。其后历经九江专区革命委员会（1968 年）、九江地区革命委员会（1971 年）、九江地区行政公署（1979 年）等阶段。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scenery">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Scenery</p>
+        <h2>风景名胜</h2>
+        <p>大山、大江、大湖浑然一体，是这片土地最动人的底色。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="风景/庐山.jpg" alt="庐山瀑布">
+          <div class="card__body">
+            <h3>庐山</h3>
+            <p class="meta">九江市庐山市</p>
+            <p>又名匡山、匡庐，位于江西省九江市庐山市境内。庐山耸峙于长江中下游平原，北濒长江，东接鄱阳湖，大山、大江、大湖浑然一体，形成了世所罕见的壮丽景观。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="风景/龙宫洞.jpg" alt="龙宫洞溶洞景观">
+          <div class="card__body">
+            <h3>龙宫洞</h3>
+            <p class="meta">国家 AAAA 级旅游景区</p>
+            <p>位于江西省九江市彭泽县天红镇乌龙山麓，距九江市 60 公里，占地面积 4.3 平方千米，属湿润季风气候。龙宫洞长达 2700 米，洞内四季恒温 18 摄氏度。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="风景/观音桥.webp" alt="观音桥石拱桥">
+          <div class="card__body">
+            <h3>观音桥</h3>
+            <p class="meta">中国最古老的石拱桥之一</p>
+            <p>原称三峡桥，位于江西省九江市庐山市白鹿镇玉京村庐山栖贤谷内，始建于北宋大中祥符七年（1014 年），是中国最古老的石拱桥之一。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="food">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Food</p>
+        <h2>特色美食</h2>
+        <p>街头巷尾的烟火气，也是一份游子心中的乡愁。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="美食/萝卜饼.jpg" alt="九江萝卜饼">
+          <div class="card__body">
+            <h3>萝卜饼</h3>
+            <p class="meta">街头小吃 · 约 4 元一个</p>
+            <p>九江极具代表性的传统小吃，外皮金黄酥脆，内馅鲜香清甜。以新鲜萝卜丝为主料，搭配葱花、辣椒面、虾米调味，外焦里嫩、香气扑鼻，常与清汤、拌粉或瓦罐汤同食。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="美食/油糍.jpg" alt="九江油糍">
+          <div class="card__body">
+            <h3>油糍</h3>
+            <p class="meta">千年历史 · 九江十大特色小吃之一</p>
+            <p>外形似小蛋糕，色泽金黄，外皮酥脆而不油腻，内里软糯香甜。主料为糯米和芝麻，部分做法还会加入红糖、花生，经高温油炸而成，甜而不腻。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="美食/糍粑.jpg" alt="九江糍粑">
+          <div class="card__body">
+            <h3>糍粑</h3>
+            <p class="meta">传统节庆食品</p>
+            <p>以糯米为原料，经蒸煮、捣打而成，口感软糯香甜。常见吃法是红糖糍粑，外层裹上白糖与黑芝麻粉，香气扑鼻；在节庆或聚餐场合常作为传统食品出现。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="美食/修水哨子.jpg" alt="修水哨子">
+          <div class="card__body">
+            <h3>修水哨子</h3>
+            <p class="meta">修水县传统名点</p>
+            <p>修水县传统名点，口感软糯 Q 弹。外皮由芋头和红薯粉制成，内馅有腊肉、冬笋、香菇、芝麻黑糖等甜咸口味，蒸熟后入口鲜香带汤，是逢年过节待客团圆的必备菜肴。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="美食/蒸米粑.jpg" alt="九江蒸米粑">
+          <div class="card__body">
+            <h3>蒸米粑</h3>
+            <p class="meta">以彭泽县最为著名</p>
+            <p>外皮由籼米磨粉制成，晶莹剔透、柔韧有弹性；内馅选用时令蔬菜搭配肉丁、粉丝、豆干，有辣与不辣两种选择。既是日常早餐主食，在节日、婚庆、待客等场合也常作压轴美食。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="美食/豆粑.jpg" alt="九江豆粑">
+          <div class="card__body">
+            <h3>豆粑</h3>
+            <p class="meta">又称「豆丝」· 冬季节令食品</p>
+            <p>彭泽、都昌、湖口等地的传统特色美食，以大米、荞麦及多种豆类混合磨浆后烫制成薄饼，再切丝晾晒而成。口感柔韧、富有豆香，可长期保存，是当地冬季家家户户自制的节令食品。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="people">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">People</p>
+        <h2>历史名人</h2>
+        <p>田园诗宗、江西诗派之祖、南宋殉国丞相，皆出自这片水土。</p>
+      </div>
+      <div class="cards">
+        <article class="card card--person">
+          <img src="人物/陶渊明.webp" alt="陶渊明画像">
+          <div class="card__body">
+            <h3>陶渊明</h3>
+            <p class="meta">约 365 — 427 · 浔阳柴桑人</p>
+            <p>名潜，字元亮，别号五柳先生，东晋末至刘宋初杰出的诗人、辞赋家、散文家，被誉为「古今隐逸诗人之宗」「田园诗派之鼻祖」。曾任江州祭酒、彭泽县令等职，为彭泽令八十余日便弃职归隐。传世诗 125 首、文 12 篇，代表作有《饮酒》《桃花源记》《归去来兮辞》《五柳先生传》。</p>
+          </div>
+        </article>
+        <article class="card card--person">
+          <img src="人物/黄庭坚.webp" alt="黄庭坚画像">
+          <div class="card__body">
+            <h3>黄庭坚</h3>
+            <p class="meta">1045 — 1105 · 洪州分宁人</p>
+            <p>字鲁直，号山谷道人，北宋官员、文学家、书法家，江西诗派开山之祖。治平四年（1067 年）进士及第，历任叶县县尉、泰和县知县，在泰和任上抵制超额盐税摊派，深受百姓爱戴。入京参与编修《神宗实录》，后因党争屡遭贬谪，流放黔州、宜州，崇宁四年（1105 年）卒于宜州贬所，谥号文节。</p>
+          </div>
+        </article>
+        <article class="card card--person">
+          <img src="人物/江万里.webp" alt="江万里画像">
+          <div class="card__body">
+            <h3>江万里</h3>
+            <p class="meta">1198 — 1275 · 南康军都昌人</p>
+            <p>名临，字子远，号古心，南宋政治家、教育家、理学家，民族英雄。咸淳元年（1265 年）任同知枢密院，咸淳五年（1269 年）拜左丞相兼枢密使。次年元兵进攻襄、樊，他屡次奏请发兵救援未果，遂辞去相职。咸淳十年（1274 年）元军渡江南下，次年攻破饶州，其弟被杀，江万里投「止水」而亡。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <strong>我的家乡 · 九江</strong>
+  </div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  var menu = document.getElementById('menu');
+  var burger = document.getElementById('burger');
+  var totop = document.getElementById('totop');
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    nav.classList.toggle('scrolled', y > 40);
+    totop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function closeMenu() {
+    menu.classList.remove('open');
+    burger.classList.remove('open');
+    nav.classList.remove('menu-open');
+    burger.setAttribute('aria-label', '展开导航菜单');
+  }
+
+  burger.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    nav.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+
+  links.forEach(function (a) {
+    a.addEventListener('click', closeMenu);
+  });
+
+  if ('IntersectionObserver' in window) {
+    var targets = ['overview', 'history', 'scenery', 'food', 'people'];
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    targets.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+
+  totop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
